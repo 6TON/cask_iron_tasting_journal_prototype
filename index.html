@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/icons/icon-32.png"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1c1b"><meta name="apple-mobile-web-app-title" content="Cask &amp; Iron">
+<title>Cask & Iron Mobile</title>
+<meta name="claude:search" content="A whisky tasting journal and merch shop for the Cask &amp; Iron brand. People log each whisky they taste on a digital tasting sheet, by typing or speaking their notes, with a bottle photo, bottle details, appearance, nose and taste flavour scales, finish and mouthfeel, then browse their catalogue and open a tasting-note page for each bottle. A shop page sells branded glasses, flasks, apparel and accessories with a cart. Styled in charcoal and copper with the hand-lettered Cask &amp; Iron logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c1b1a);--paper:light-dark(#f6f3ef,#252423);--ink:light-dark(#2c2c2d,#ece6dc);--soft:light-dark(#6b6a68,#aaa398);
+--line:light-dark(#cfcac3,#4a4745);--char:light-dark(#404041,#2a2928);--cu:#a97c50;--cuDeep:light-dark(#8a5f37,#c99a6b);--onchar:#f1ece4;
+--hot:light-dark(#b23a1e,#e0714f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:32px}h2{font-size:24px}h3{font-size:17px;text-transform:uppercase}
+img{max-width:100%}
+a{color:var(--cuDeep)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.band{padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--cu);background:var(--cu);color:#fff;border-radius:4px;font-family:Oswald,sans-serif;font-weight:500;font-size:17px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cuDeep)}
+.btn.dark{background:var(--char);border-color:var(--char);color:var(--onchar)}
+.btn.warn{background:var(--hot);border-color:var(--hot)}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+
+/* header */
+header.top{background:light-dark(#262627,#141312);box-shadow:0 3px 10px rgba(0,0,0,.35);color:var(--onchar);position:sticky;top:0;z-index:20}
+header.top,.savebar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top .wrap{display:flex;align-items:stretch;gap:16px;min-height:64px}
+header.top .logo{display:block;height:36px;margin-right:auto;align-self:center}
+header.top .logo img{height:100%}
+nav.main{display:flex;gap:2px;align-items:stretch}
+nav.main a{color:var(--onchar);text-decoration:none;font-family:Oswald,sans-serif;font-weight:500;font-size:17px;padding:0 16px;min-height:64px;display:inline-flex;align-items:center;border-radius:0;gap:6px}
+nav.main a[aria-current=page]{background:var(--cu);color:#fff}
+.badge{background:#fff;color:var(--char);border-radius:99px;font-size:13px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px;font-family:Barlow,sans-serif;font-weight:600}
+.badge:empty{display:none}
+
+/* journal */
+.hero{background:var(--paper)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero .wrap.one{grid-template-columns:minmax(0,1fr)}
+.hero p{max-width:60ch;font-size:17px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0}
+.stat b{display:block;font-family:Oswald,sans-serif;font-size:30px;line-height:1;color:var(--cuDeep);font-weight:600}
+.stat span{font-size:14px;color:var(--soft)}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:6px;border-bottom:10px solid var(--char);padding:0 10px;min-height:220px}
+.shelf svg{flex:1 1 0;width:100%;max-width:64px;height:auto}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.tools input,.tools select{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.tools input{flex:1 1 220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--char);color:var(--onchar);border-color:var(--char)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-decoration:none;color:inherit;overflow:hidden}
+.card:hover{border-color:var(--cu)}
+.card .score{position:absolute;bottom:16px;left:16px;background:var(--cu);color:#fff;font-family:Oswald,sans-serif;font-size:26px;line-height:1;padding:8px 10px 6px;border-radius:5px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.card .score small{display:block;font-family:Barlow,sans-serif;font-size:13px;opacity:.9;margin-top:2px}
+.card .img{position:relative;aspect-ratio:4/3;background:var(--paper);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card .img svg{height:78%;width:auto}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sheetbar .ph{object-fit:cover;border-radius:4px;display:block}
+.sheetbar.hasph{padding-block:0;overflow:hidden}
+.sheetbar.hasph .wrap>div:not(.phw){align-self:center;padding-block:20px}
+.sheetbar .phw{position:relative;margin-right:12px;width:230px;min-height:calc(230px*.75 + 40px);align-self:stretch}
+.sheetbar .phw .ph{position:absolute;inset:0;width:100%;height:100%}
+.photo{margin:0 0 26px}
+.photo img{display:block;width:100%;height:360px;object-fit:cover;background:var(--paper);border-radius:6px}
+.pbox{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px dashed var(--line);border-radius:6px;margin-bottom:24px}
+.pbox .pv{width:110px;height:150px;border-radius:4px;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.pbox .pv img{width:100%;height:100%;object-fit:cover}
+.pbox .pv svg{width:50px}
+.pbox .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.aib{display:none}.has-ai .aib{display:inline-flex}
+.fields input.ai[type]{background:color-mix(in srgb,var(--cu) 12%,transparent);border-bottom-color:var(--cu)}
+.drow{display:flex;gap:8px;align-items:flex-end}
+.drow input{flex:1}
+.lk{display:none;min-height:38px;padding:0 12px;font-size:15px}
+.has-web .lk{display:inline-flex}
+.dmsg .clr{display:inline;margin:0 4px 0 0;min-height:0;padding:0}
+.dmsg{margin:4px 0 0}.dmsg:empty{display:none}
+.dmsg a{margin-left:6px}
+.fillmsg{margin:0 0 18px;text-align:center}.fillmsg .clr{display:inline;margin:0;min-height:0;padding:0}.fillmsg:empty{display:none}
+.pbox input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.pbox label.btn:focus-within{outline:3px solid var(--cu);outline-offset:2px}
+.card h3{text-transform:none;font-size:20px}
+.card .meta{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.card .rate{font-family:Oswald,sans-serif;font-size:30px;line-height:1;color:var(--cuDeep)}
+.card .rate{text-align:right;flex:none}
+.card .rate small{display:block;font-size:13px;color:var(--soft);font-family:Barlow,sans-serif;text-align:right}
+.card .date{margin-top:auto;padding-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:13px;background:var(--paper);border-radius:3px;padding:1px 7px}
+.empty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:20px;border:1px dashed var(--line);border-radius:8px}
+.empty img{width:90px}
+.empty .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.note-line{font-size:14px;color:var(--soft);margin-top:14px}
+
+/* sheet */
+.sheetbar{background:var(--char);color:var(--onchar);padding-block:calc(24px + 20px)}
+.sheetbar .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.sheetbar svg{width:56px;height:auto}
+.sheetbar .defb{width:56px;height:auto;display:block}
+.pbox .pv img.defb{width:64px;height:auto;object-fit:contain}
+.sheetbar h1{overflow-wrap:anywhere}
+.sheetbar .sub{color:#cfc6b9;margin-top:6px}
+.sheetbar .big{font-family:Oswald,sans-serif;font-size:40px;line-height:1;color:#fff;background:var(--cu);text-align:center;align-self:stretch!important;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 22px!important;margin-block:calc(-1*(24px + 20px));min-width:120px}
+.sheetbar.hasph .big{margin-block:0}
+.sheetbar .big small{display:block;font-size:14px;color:#fff;opacity:.9;font-family:Barlow,sans-serif;margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions .btn.ghost{color:#e6c9a6;border-color:#e6c9a6}
+.profile{display:grid;gap:6px;margin-top:6px}
+.prow{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.prow>span:first-child{font-family:Oswald,sans-serif;font-weight:500}
+.prow.ph{font-size:14px;color:var(--soft);padding-top:0}
+.prow i,.rd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--cu)}
+.prow i.t,.rd i.t{background:var(--ink)}
+.fam .nt{margin:2px 0}
+.fam .track.fr{margin:11px var(--in);height:1px;border:0;background:var(--line);border-radius:0}
+.fam .track .tk{top:-5px;height:10px;bottom:auto}
+.fam .track .mk.t{background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.fam .labels{margin-top:-1px}
+.fam .range{height:36px}
+.fam .range .track{top:17px;height:1px;border:0;border-top:1px solid var(--line)}
+.fam .range input{height:36px}
+.fam .range input::-webkit-slider-runnable-track{height:36px}
+.rd:empty{display:none}
+.rd .clr.rs{display:inline;margin:0;min-height:32px;padding:0 6px}
+.rd{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px;margin:6px 0 0}
+.prow i{display:block;height:10px;background:var(--cu);border-radius:2px}
+.prow .tr{background:var(--paper);border-radius:2px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.sheet h2{margin-bottom:18px}
+.sec h2{text-align:center;margin:30px 0 10px}
+.sec:first-child h2{margin-top:0}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin-bottom:28px}
+.fields .w2{grid-column:span 2}.fields .w3{grid-column:1/-1}
+.lbl{font-family:Oswald,sans-serif;font-weight:500;font-size:16px;text-transform:uppercase;display:block;margin-bottom:4px}
+.val{border-bottom:1px solid var(--line);min-height:32px;padding:4px 0;font-size:17px;overflow-wrap:anywhere}
+.fields input[type=text],.fields input[type=number],.fields input[type=date]{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:40px;font-size:17px;padding:4px 0;border-radius:0}
+.fields input:focus{outline:none;border-bottom:1px solid var(--cu)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{min-height:40px;padding:0 12px;border:1px solid var(--line);background:transparent;border-radius:4px;cursor:pointer;font-size:15px}
+.opt[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+.opts .on{font-weight:600;color:var(--cuDeep)}
+.opts .off{color:var(--soft);text-decoration:line-through;text-decoration-color:transparent}
+.notes .lbl{margin:0}
+.nh{display:flex;align-items:center;gap:8px;margin-top:32px;min-height:32px}
+.mic,.say{display:none;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer;font-size:14px;color:var(--soft)}
+.has-dict .mic,.has-tts .say{display:inline-flex}
+.mic svg,.say svg{width:18px;height:18px;fill:currentColor}
+.mic{padding:0;height:32px;min-width:32px}
+.mic[aria-pressed=true],.say[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.pt{font-size:15px;color:var(--soft);font-style:italic;min-height:0;margin:2px 0 0}
+.pt:empty{display:none}
+.pt .clr{display:inline;margin:0;min-height:0;padding:0;font-style:normal}
+.notes textarea{width:100%;min-height:104px;border:0;resize:none;overflow:hidden;background:repeating-linear-gradient(transparent 0 25px,var(--line) 25px 26px);line-height:26px;font-size:17px;padding:0;display:block;margin-top:-6px}
+.notes textarea:focus{outline:none;background-color:color-mix(in srgb,var(--cu) 7%,transparent)}
+.notes .txt{background:repeating-linear-gradient(transparent 0 25px,var(--line) 25px 26px);line-height:26px;min-height:26px;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.notes .txt.none{color:var(--soft)}
+
+.scale{margin:14px 0 18px}
+.scale h3{text-align:center;margin-bottom:4px;font-size:16px;font-weight:500}
+.scale:not(.fam) h3{margin-bottom:8px}
+.scale:not(.fam) .labels{margin-top:11px}
+.scale:not(.fam):has(.range) h3{margin-bottom:0}
+.scale:not(.fam):has(.range) .labels{margin-top:4px}
+.scale.ap h3{margin-bottom:16px}
+.scale.ap:has(.range) h3{margin-bottom:8px}
+:root{--in:14px}
+.track{position:relative;height:16px;margin:0 var(--in);border:1px solid var(--line);border-radius:1px}
+.track .tk{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.track .mk{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--cu);border:1px solid var(--bg);box-shadow:0 0 0 1px var(--cu)}
+.track.color{background:linear-gradient(90deg,#f3efe0,#ead58a,#dfa53e,#c77a24,#a5521e,#6a2b14,#3a2218);border:0;height:14px}
+.labels{display:grid;font-size:13px;line-height:1.2;text-align:center;margin-top:5px;color:var(--soft)}
+.labels>span{grid-area:1/1;width:min(92px,calc((100% - 2 * var(--in)) / (var(--n) - 1)));margin-left:calc(var(--in) + (100% - 2 * var(--in)) * var(--f) - min(92px,calc((100% - 2 * var(--in)) / (var(--n) - 1))) / 2)}
+.labels.hit>span.sel{color:var(--ink);font-weight:600}
+.range{margin:0 var(--in);position:relative;height:44px}
+:root{--gw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7v10M14 7v10' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M3 12l3.5-3.5v7zM21 12l-3.5-3.5v7z' fill='%23ffffff'/%3E%3C/svg%3E");--gs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7v10M14 7v10' stroke='%23938b80' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M3 12l3.5-3.5v7zM21 12l-3.5-3.5v7z' fill='%23938b80'/%3E%3C/svg%3E")}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:28px;margin-top:8px;border-radius:7px;background:var(--cu) var(--gw) center/22px no-repeat;border:0;box-shadow:0 3px 6px rgba(0,0,0,.45);cursor:grab}
+.range input::-moz-range-thumb{width:30px;height:24px;border-radius:7px;background:var(--cu) var(--gw) center/22px no-repeat;border:0;box-shadow:0 3px 6px rgba(0,0,0,.45);cursor:grab}
+.range input:active::-webkit-slider-thumb{cursor:grabbing}
+.range.unset input::-webkit-slider-thumb{background:var(--bg) var(--gs) center/22px no-repeat;border:1px solid var(--soft);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.range.unset input::-moz-range-thumb{background:var(--bg) var(--gs) center/22px no-repeat;border:1px solid var(--soft);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.fam .range input::-webkit-slider-thumb{margin-top:4px}
+.fam .range.t input::-webkit-slider-thumb{background-color:var(--ink);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.fam .range.t input::-moz-range-thumb{background-color:var(--ink);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.fam .range.unset input::-webkit-slider-thumb{background-color:var(--bg);border:1px solid var(--soft);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.fam .range.unset input::-moz-range-thumb{background-color:var(--bg);border:1px solid var(--soft);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+:root{--gt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7v10M14 7v10' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M3 12l3.5-3.5v7zM21 12l-3.5-3.5v7z' fill='%23ffffff'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){.fam .range.t:not(.unset) input::-webkit-slider-thumb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7v10M14 7v10' stroke='%231c1b1a' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M3 12l3.5-3.5v7zM21 12l-3.5-3.5v7z' fill='%231c1b1a'/%3E%3C/svg%3E")}}
+:root[data-theme=dark] .fam .range.t:not(.unset) input::-webkit-slider-thumb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7v10M14 7v10' stroke='%231c1b1a' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M3 12l3.5-3.5v7zM21 12l-3.5-3.5v7z' fill='%231c1b1a'/%3E%3C/svg%3E")}
+:root[data-theme=light] .fam .range.t:not(.unset) input::-webkit-slider-thumb{background-image:var(--gw)}
+.range .track{position:absolute;left:0;right:0;top:14px;margin:0}
+.range input{position:absolute;top:0;bottom:0;left:-13px;width:calc(100% + 26px);margin:0;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.range input::-webkit-slider-runnable-track{background:transparent;height:44px}
+.range input::-moz-range-track{background:transparent}
+.clr{border:0;background:none;color:var(--soft);font-size:14px;text-decoration:underline;cursor:pointer;min-height:32px;display:block;margin:0 auto}
+.nt{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:4px;align-items:center}
+.nt b{font-family:Oswald,sans-serif;font-size:13px;color:var(--soft);text-align:center}
+.cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.cells::before{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:50%;border-top:1px solid var(--line)}
+.dot{position:relative;height:30px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.dot::after{content:"";width:12px;height:12px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+.dot.n.on::after{background:var(--cu);border-color:var(--cu);width:16px;height:16px}
+.dot.t.on::after{background:var(--ink);border-color:var(--ink);width:16px;height:16px}
+.edit .dot{height:40px}
+.edit .dot::after{width:16px;height:16px}
+.edit .dot.on::after{width:20px;height:20px}
+span.dot{cursor:default}
+.fl-list{display:none;grid-template-columns:minmax(0,1fr) 48px 48px;align-items:center;column-gap:4px;max-width:420px;margin:0 auto}
+.fl-list>b{font-family:Oswald,sans-serif;font-size:13px;color:var(--soft);text-align:center}
+.fl-list>span:not(.dot){padding:4px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fl-list>span.sel{font-weight:600}
+.fl-list .dot{border-bottom:1px solid var(--line);height:40px}
+.edit .fl-list .dot{height:46px}
+.key{display:flex;gap:16px;justify-content:center;font-size:14px;color:var(--soft);margin-top:-2px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.savebar{position:sticky;bottom:0;background:#f1ece4;color:#2c2c2d;z-index:15;box-shadow:0 -3px 10px rgba(0,0,0,.25)}
+.savebar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.savebar .msg{flex:1;text-align:center;font-size:15px;color:#5a5856}
+.savebar .wrap{flex-wrap:nowrap}
+.xbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1px solid var(--cu);color:var(--cu);background:transparent}
+.xbtn:hover{background:var(--cu);color:#fff}
+.xbtn svg{width:22px;height:22px}
+.savebar .btn.ghost{color:#e6c9a6;border-color:#e6c9a6}
+.sheetbar svg.shi,.shi{width:18px;height:18px;flex:none}
+.sharebox{background:var(--bg);border:1px solid var(--cu);padding:16px;margin-top:14px;color:var(--ink);max-width:560px}
+.sharebox h3{font-family:Oswald,sans-serif;font-weight:500;font-size:18px;margin:0 0 4px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.sharebox p{margin:0 0 10px;font-size:14px}
+.sharebox textarea{width:100%;min-height:150px;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;resize:vertical}
+.sharebox .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.sharebox .btn.ghost{color:var(--cuDeep);border-color:var(--cu)}
+.sharebox .msg{font-size:14px;margin-left:auto}
+.upl{position:relative}.upl input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.libpanel{background:var(--bg);border:1px solid var(--cu);padding:18px;margin-top:18px;max-width:720px}
+.libpanel h3{font-family:Oswald,sans-serif;font-weight:500;font-size:20px;margin:0 0 6px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.libpanel p{margin:0 0 10px;font-size:15px}
+.maptbl{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px}.maptbl th{text-align:left;font-family:Oswald,sans-serif;font-weight:500;font-size:15px;border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}.maptbl td{border-bottom:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:middle}.maptbl td .muted{display:block;font-size:13px}.maptbl select{min-height:38px;font-size:15px;padding:0 10px;border:1px solid var(--line);width:100%;max-width:240px}
+.libpanel .cols{margin:0 0 12px;padding-left:18px;font-size:14px;columns:2;column-gap:24px}
+.libpanel .libprev{display:flex;flex-direction:column;gap:4px;font-size:14px;border-left:2px solid var(--cu);padding-left:12px;margin-bottom:6px}
+.libpanel .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.gsrow{display:flex;gap:10px;flex-wrap:wrap}.gsrow input{flex:1 1 260px;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.libpanel .note-line{margin:12px 0 0}
+.libpanel .msg{font-size:14px;margin-left:auto}
+.llist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lhead,.lrow{display:grid;grid-template-columns:var(--lcols);gap:12px 20px;align-items:center}
+.lhead{font-family:Oswald,sans-serif;font-weight:500;font-size:16px;color:var(--ink);padding:0 0 10px;border-bottom:1px solid var(--ink)}
+.lhead .c,.lqc{text-align:center;display:flex;justify-content:center}
+.lrow{padding:16px 0;border-bottom:1px solid var(--line)}
+.llist{border-top:0!important}
+.lact{justify-content:flex-end}
+.lrow h3{font-size:19px;text-transform:none;letter-spacing:0;margin:0}
+.lmeta{font-size:14px;color:var(--soft);margin-top:2px}
+.lnote{font-size:14px;margin-top:4px;color:var(--ink);opacity:.85}
+.lside{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.lqc .qty{display:inline-flex;align-items:center;border:1px solid var(--line)}.qty .qb{width:32px;height:32px;border:0;background:transparent;color:var(--cuDeep);font-size:18px;cursor:pointer;line-height:1}.qty .qb:hover:not(:disabled){background:var(--cu);color:#fff}.qty .qb:disabled{opacity:.35;cursor:default}.qty .qn{font-size:14px;color:var(--soft);padding:0 8px;min-width:40px;text-align:center;border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:32px;white-space:nowrap}.qty .qn b{color:var(--ink);font-family:Oswald,sans-serif;font-size:16px;font-weight:500}
+.ltag{font-size:13px;border:1px solid var(--line);padding:3px 8px;color:var(--soft)}
+.lprice{font-family:Oswald,sans-serif;font-size:18px;color:var(--cuDeep)}
+.lact{display:flex;gap:8px;align-items:center}
+.lact .btn{min-height:40px;padding:0 14px;font-size:16px}
+.lact .btn.ghost{color:var(--cuDeep);border-color:var(--cu)}
+.xbtn.sm{width:40px;height:40px;cursor:pointer}.xbtn.sm svg{width:18px;height:18px}
+@media all{.lhead{display:none}.lrow{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}.lmain{grid-column:1/-1}.lc{grid-column:1;display:flex;align-items:center;gap:12px;justify-content:flex-start;text-align:left}.lc::before{content:attr(data-h);font-family:Oswald,sans-serif;font-weight:500;font-size:15px;min-width:110px}.lact{grid-column:2;grid-row:2/span 3;align-self:end}.libpanel .cols{columns:1}}
+@media all{.lrow{grid-template-columns:minmax(0,1fr)}.lact{grid-row:auto;grid-column:1;justify-content:flex-start}}
+.confirm{background:color-mix(in srgb,var(--hot) 12%,var(--bg));border:1px solid var(--hot);padding:14px 16px;border-radius:6px;margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--ink)}
+.confirm span{margin-right:auto}
+.sample{background:var(--cu);color:#fff;padding:8px 16px;text-align:center;font-size:15px}
+
+/* shop */
+.shophero{background:#f1ece4;color:#2c2c2d}
+.shophero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.shophero img{width:110px}
+.shophero p{font-size:18px;max-width:52ch;color:#5a5856}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.prod{display:flex;flex-direction:column;border:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.prod:hover{border-color:var(--cu)}
+.prod .art{aspect-ratio:4/3;display:grid;place-items:center;background:var(--paper);border-bottom:1px solid var(--line)}
+.prod .art svg{width:78%;height:86%}
+.prod .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.prod h3{text-transform:none;font-size:20px}
+.prod .price{font-family:Oswald,sans-serif;font-size:22px;color:var(--cuDeep)}
+.prod p{margin:2px 0 12px;font-size:14px;color:var(--soft);flex:1}
+.prod .buy{display:flex;gap:8px}
+.prod select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:0 8px}
+.prod .btn{flex:1}
+.cartwrap{position:fixed;inset:0;z-index:40;display:none}
+.cartwrap.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.cart{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(0,0,0,.2)}
+.cart header{background:var(--char);color:var(--onchar);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.cart .x{background:none;border:0;color:var(--onchar);font-size:28px;width:44px;height:44px;cursor:pointer}
+.cart ul{list-style:none;margin:0;padding:8px 16px;overflow:auto;flex:1}
+.cart li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border:1px solid var(--line);background:var(--bg);border-radius:4px;cursor:pointer;font-size:18px}
+.qty .rm{width:auto;padding:0 10px;font-size:14px;border:0;text-decoration:underline;color:var(--soft)}
+.cart footer{padding:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.cart .sum{display:flex;justify-content:space-between;font-family:Oswald,sans-serif;font-size:22px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--char);color:var(--onchar);padding:10px 12px 10px 18px;border-radius:6px;display:none;gap:12px;align-items:center;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast.show{display:flex}
+.toast button{background:none;border:1px solid #e6c9a6;color:#e6c9a6;border-radius:4px;min-height:36px;padding:0 12px;cursor:pointer}
+footer.foot{background:var(--char);color:#cfc6b9;font-size:14px}
+footer.foot .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer.foot img{height:48px}
+.hide{display:none!important}
+
+@media all{
+ .sheet{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .shelf{min-height:150px}
+}
+@media(max-width:420px){.long{display:none}}
+@media all{
+ .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fields .w2{grid-column:1/-1}
+ .sheetbar .wrap{grid-template-columns:auto minmax(0,1fr)}
+ .sheetbar .big{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px;margin:0 -16px calc(-1*(24px + 20px));padding:14px 16px!important}
+ .sheetbar.hasph .big{margin-bottom:0}
+ .sheetbar.hasph .wrap{grid-template-columns:minmax(0,1fr)}
+ .sheetbar.hasph .phw{width:calc(100% + 2*16px);margin-inline:-16px;min-height:0;aspect-ratio:4/3}
+ .sheetbar.hasph .wrap>div:not(.phw){padding-block:0}
+ .sheetbar.hasph .wrap>div:not(.big):not(.phw){padding-bottom:24px}
+ .empty{grid-template-columns:minmax(0,1fr)}
+ header.top .logo{height:30px}
+ header.top .wrap{gap:8px}
+ nav.main a{padding:0 10px}
+ .shophero .wrap{grid-template-columns:minmax(0,1fr)}
+ .shophero img{display:none}
+ .labels{font-size:13px;hyphens:auto}
+ :root{--in:0px}
+ .labels>span:first-child{margin-left:0;text-align:left}
+ .labels>span:last-child{margin-left:0;justify-self:end;text-align:right}
+ .labels.many>span:nth-child(even){display:none}
+ .labels.many>span{width:70px;margin-left:calc(var(--in) + (100% - 2 * var(--in)) * var(--f) - 35px)}
+ .fam .labels>span{display:none}
+ .labels>span:first-child,.labels.many>span:first-child{margin-left:0;text-align:left;width:min(92px,calc(100% / (var(--n) - 1) * .75))}
+ .labels>span:last-child,.labels.many>span:last-child{margin-left:0;justify-self:end;text-align:right;width:min(92px,calc(100% / (var(--n) - 1) * .75))}
+ .fam .labels>span:first-child,.fam .labels>span:last-child{display:block;width:80px}
+ .fam .labels>span:first-child{margin-left:0;text-align:left}
+ .fam .labels>span:last-child{margin-left:calc(100% - 80px);text-align:right}
+ .scale:not(.fam) .nt{grid-template-columns:minmax(0,1fr);gap:0}
+ .scale:not(.fam) .nt>span:first-child:empty{display:none}
+ .fam .nt{grid-template-columns:14px minmax(0,1fr);gap:8px}
+ .fam .nt b{text-align:left}
+ .labels,.labels.many,.fam .labels{display:grid;grid-template-columns:minmax(0,1fr);font-size:11px;line-height:1.2}
+ .labels>span,.labels.many>span,.fam .labels>span,.labels>span:nth-child(n){--s:calc(100% / (var(--n) - 1));display:block!important;grid-area:1/1!important;justify-self:start!important;width:max-content!important;max-width:calc(var(--s) - 4px);margin:0 0 0 calc(100% * var(--f))!important;transform:translateX(-50%);text-align:center;overflow-wrap:normal;hyphens:none;white-space:pre-line}
+ .labels>span:first-child,.labels.many>span:first-child,.fam .labels>span:first-child{margin-left:0!important;transform:none;text-align:left;max-width:calc(var(--s) - 2px)}
+ .fam .labels>span:first-child{margin-left:-22px!important;max-width:calc(var(--s) - 2px)}
+ .labels>span:last-child,.labels.many>span:last-child,.fam .labels>span:last-child{justify-self:end!important;margin-left:0!important;transform:none;text-align:right;max-width:calc(var(--s) - 2px)}
+ .labels .s2::before{content:' '}
+ .labels.split .s2{display:inline;white-space:normal}
+}
+@media(prefers-reduced-motion:no-preference){.card,.btn{transition:border-color .15s,filter .15s}}
+.lt{display:inline}.dk{display:none}
+@media(prefers-color-scheme:dark){.lt{display:none}.dk{display:inline}}
+:root[data-theme=light] .lt{display:inline}:root[data-theme=light] .dk{display:none}
+:root[data-theme=dark] .lt{display:none}:root[data-theme=dark] .dk{display:inline}
+/* selects: solid copper caret button */
+select{-webkit-appearance:none;appearance:none;padding-right:58px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") right 15px center/14px 10px no-repeat,linear-gradient(var(--cu),var(--cu)) right/44px 100% no-repeat,var(--bg)!important;cursor:pointer}
+select::-ms-expand{display:none}
+/* square controls */
+button,.btn,input,select,textarea,.chip,.opt,.mic,.say,nav.main a,.qty button{border-radius:0!important}
+.range input::-webkit-slider-thumb{border-radius:0!important}
+.range input::-moz-range-thumb{border-radius:0!important}
+.track,.track .mk,.dot::after{border-radius:0!important}
+/* no rounded corners anywhere */
+*,*::before,*::after{border-radius:0!important}
+input[type=range]::-webkit-slider-thumb{border-radius:0!important}
+input[type=range]::-moz-range-thumb{border-radius:0!important}
+.sheetbar+.band{padding-top:calc(16px + 10px)}
+/* score badge on header photo */
+.sheetbar.hasph .phw .big{position:absolute;left:16px;bottom:16px;margin:0;min-width:0;align-self:auto!important;padding:8px 12px 7px!important;font-size:34px;box-shadow:0 2px 6px rgba(0,0,0,.3);flex-direction:column;align-items:center;gap:0;grid-column:auto}
+.sheetbar.hasph .phw .big small{font-size:12px;margin-top:3px}
+/* hamburger + slide-out nav (tablet & phone) */
+.burger,.navclose,.navscrim{display:none}
+@media all{
+ header.top .burger{display:inline-flex;align-items:center;justify-content:center;position:relative;width:56px;min-height:64px;margin-right:-12px;background:transparent;border:0;color:var(--onchar);cursor:pointer}
+ .burger svg{width:28px;height:28px}
+ .burger .bcount{position:absolute;top:10px;right:-4px;min-width:18px;height:18px;font-size:11px;padding:0 4px;background:var(--cu);color:#fff}
+ .burger .bcount:empty{display:none}
+ .navscrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30}
+ body.navopen .navscrim{display:block}
+ nav.main{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);flex-direction:column;align-items:stretch;gap:0;padding:72px 0 24px;background:#f1ece4;box-shadow:-6px 0 20px rgba(0,0,0,.4);transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;z-index:31;overflow-y:auto}
+ body.navopen nav.main{transform:none;visibility:visible;transition:transform .25s ease}
+ nav.main a{min-height:60px;padding:0 28px;font-size:22px;justify-content:flex-start;border-bottom:1px solid rgba(44,44,45,.15);color:#2c2c2d}
+ nav.main a[aria-current=page]{color:#fff}
+ nav.main a .badge{background:var(--cu);color:#fff}
+ nav.main a[aria-current=page] .badge{background:#fff;color:#2c2c2d}
+ nav.main a .long{display:inline!important}
+ nav.main a .badge{margin-left:10px}
+ .navclose{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:4px;right:4px;width:56px;height:56px;background:transparent;border:0;color:#2c2c2d;cursor:pointer}
+ .navclose svg{width:26px;height:26px}
+ body.navopen{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){nav.main{transition:none!important}}
+.labels .s2::before{content:' '}
+.labels.split .s2{display:block;white-space:nowrap}
+.labels.split .s2::before{content:none}
+
+/* ---------- mobile-only edition ---------- */
+:root{--tab:68px;--ab:56px;--cream:#f1ece4}
+html{background:#141312}
+@media(min-width:520px){html{background:#141312 radial-gradient(circle at 50% 0,#2a2827 0,#141312 70%)}body{margin-block:0;border-left:1px solid #000;border-right:1px solid #000}}
+body{max-width:440px;margin-inline:auto;min-height:100vh;background:var(--bg);padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px));position:relative;-webkit-tap-highlight-color:transparent}
+/* app bar */
+header.top{padding:env(safe-area-inset-top,0px) 8px 0!important;background:#1d1c1b!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.06)}
+header.top .wrap{min-height:var(--ab)!important;justify-content:center!important;position:relative;gap:0!important}
+header.top .logo{margin:0!important;height:24px!important}
+header.top .burger,.navclose,.navscrim{display:none!important}
+.back{position:absolute;left:0;top:0;bottom:0;width:48px;display:none;align-items:center;justify-content:center;color:var(--onchar)}
+.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+body.sub .back,body.inedit .back{display:flex}
+/* tab bar */
+nav.main{position:fixed!important;inset:auto auto 0 50%!important;width:min(100%,440px)!important;height:calc(var(--tab) + env(safe-area-inset-bottom,0px))!important;padding:0 0 env(safe-area-inset-bottom,0px)!important;flex-direction:row!important;align-items:stretch!important;gap:0!important;background:rgba(29,28,27,.96)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.08);box-shadow:none!important;transform:translateX(-50%)!important;visibility:visible!important;transition:none!important;z-index:25}
+nav.main a{flex:1;min-height:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px;border:0!important;background:transparent!important;color:#9b958c!important;position:relative;text-decoration:none}
+nav.main a svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+nav.main .tl{font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+nav.main a[aria-current=page]{color:#fff!important;background:var(--cu)!important}
+nav.main a[aria-current=page] .badge{background:#fff!important;color:#2c2c2d!important}
+nav.main a[aria-current=page]::before{display:none}
+nav.main .fab{display:contents}
+nav.main .bar{position:relative;display:block;width:32px;height:32px}
+nav.main a>svg,nav.main .fab>svg{margin:2px 0;stroke-width:1.83!important}
+nav.main .bar svg{width:32px!important;height:32px!important}
+nav.main a .badge{position:absolute!important;inset:0!important;display:grid!important;place-items:center;min-width:0!important;height:auto!important;padding:0!important;margin:0!important;background:transparent!important;color:inherit!important;font-family:Oswald,sans-serif;font-size:13px;font-weight:600;line-height:1}
+nav.main a .badge:empty{display:none!important}
+nav.main a[aria-current=page] .badge{background:transparent!important;color:#fff!important}
+nav.main a .badge:empty{display:none}
+body.inedit nav.main{display:none!important}
+body.inedit{padding-bottom:0}
+.toast{bottom:calc(var(--tab) + 14px + env(safe-area-inset-bottom,0px))!important;border-radius:0}
+body.inedit .toast{bottom:84px!important}
+.cartwrap{inset:0 auto 0 50%;width:min(100%,440px);transform:translateX(-50%)}
+.cart{width:min(360px,92%)}
+/* page header */
+.mhead{padding:20px 20px 12px;text-align:center}
+.mhead .mhrow{flex-direction:column;gap:12px}
+.mhead .mhrow .cartbtn{order:3}
+.mhead .mlede{max-width:32ch;margin-inline:auto}
+.eyebrow{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cuDeep);margin-bottom:6px}
+.mhead h1{font-size:34px;font-weight:600;letter-spacing:.005em}
+.mlede{margin:6px 0 0;color:var(--soft);font-size:15px}
+.mhrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cartbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:Oswald,sans-serif;font-size:15px;cursor:pointer}
+.cartbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.mnote{font-size:13px;color:var(--soft);margin:14px 0 0;text-align:center}
+.mpad{padding:0 20px 20px}
+/* stats */
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 20px 18px;border:1px solid var(--line)}
+.mstats div{padding:12px 4px 10px;text-align:center}
+.mstats div+div{border-left:1px solid var(--line)}
+.mstats b{display:block;font-family:Oswald,sans-serif;font-size:26px;font-weight:500;line-height:1;color:var(--ink)}
+.mstats span{display:block;margin-top:5px;font-size:11px;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:var(--soft)}
+/* search + chips */
+.mtools{display:flex;gap:8px;padding:0 20px 12px}
+.msearch{flex:1;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--paper)}
+.msearch svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--soft);stroke-width:1.8}
+.msearch input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none;height:100%}
+.mtools select{height:44px!important;min-height:44px;font-size:15px;padding-left:10px;border:1px solid var(--line);width:122px}
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:0 20px 14px;scrollbar-width:none;margin-bottom:0}
+.mchips::-webkit-scrollbar{display:none}
+.mchips .chip{flex:none;min-height:34px;font-size:14px;padding:0 12px}
+/* list */
+.mlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mlist li{border-bottom:1px solid var(--line)}
+.mlist .none{padding:24px 20px;color:var(--soft)}
+.mrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;column-gap:20px;align-items:center;padding:12px 20px;color:inherit;text-decoration:none}
+.mrow:active{background:var(--paper)}
+.mrow .th{width:64px;height:auto;min-height:64px;align-self:stretch;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.mrow .th{position:relative}
+.mrow .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mrow .th svg{height:52px;width:auto}
+.mrow h3{font-size:18px;text-transform:none;font-weight:500;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm{font-size:13px;color:var(--soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn{font-size:13px;color:var(--cuDeep);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms{width:46px;height:46px;display:grid;place-items:center;background:var(--cu);color:#fff;font-family:Oswald,sans-serif;font-size:20px;font-weight:500}
+.ms.none{background:transparent;color:var(--soft);border:1px solid var(--line);font-size:14px;letter-spacing:.06em}
+footer.foot{display:none}
+header.top .logo{height:36px!important}
+/* empty */
+.mempty{padding:6px 28px 26px;text-align:center}
+.mempty img{width:96px;margin:4px auto 12px;display:block}
+.mempty h2{font-size:24px}
+.mempty p{color:var(--soft);font-size:15px;margin:6px 0 14px}
+.btn.wide{width:100%}
+.tlink{display:inline-block;margin-top:14px;color:var(--cuDeep);font-size:15px}
+/* note page */
+.sample{font-size:13px;padding:7px 16px}
+.sheetbar{padding-block:28px 24px!important}
+.sheetbar.hasph{padding-block:0 0!important}
+.sheetbar h1{font-size:30px}
+.sheetbar .sub{font-size:14px}
+.mact{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border:1px solid rgba(255,255,255,.18)}
+.mact a,.mact button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:58px;background:transparent;border:0;color:var(--onchar);font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.mact>*+*{border-left:1px solid rgba(255,255,255,.18)!important}
+.mact svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.mact a:active,.mact button:active{background:rgba(255,255,255,.06)}
+.mact:has(.btn.wide){display:block;border:0}
+.mact .btn.wide{flex-direction:row;height:48px;background:var(--cu);color:#fff;font-size:17px;letter-spacing:0;text-transform:none}
+.sheetbar .big{font-size:34px}
+/* shop */
+.shopgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.prod .body{padding:10px 12px 12px}
+.prod h3{font-size:16px}
+.prod .price{font-size:18px}
+.prod p{display:none}
+.prod .buy{flex-direction:column;gap:6px}
+.prod select{width:100%;min-height:38px;font-size:14px}
+.prod .btn{min-height:38px;font-size:15px}
+.sheetbar+.band{padding-top:28px!important}
+.phdef{background:#353536;overflow:hidden}
+.phdef .defb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:72%!important;width:auto!important;max-height:none}
+.nh .lbl{display:inline-flex;align-items:center;gap:8px}
+.nic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.mfeat{list-style:none;margin:0 0 18px;padding:0;text-align:center}
+.mfeat li:last-child{border-bottom:0}
+.mfeat li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.mfeat .fh{display:flex;align-items:center;justify-content:center;gap:10px}
+.mfeat .nic{width:24px;height:24px;flex:none;color:var(--ink)}
+.mfeat b{display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.mfeat span{display:block;font-size:14px;color:var(--soft);margin-top:1px}
+.pbox.has{display:block;position:relative;padding:0;border:0;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
+.pbox.has .pv{position:absolute;inset:0;width:100%;height:100%}
+.pbox.has .pinfo{position:absolute;inset:0;pointer-events:none}
+.pbox.has #pmsg{position:absolute;top:12px;left:12px;right:12px;width:max-content;max-width:calc(100% - 24px);background:rgba(29,28,27,.85);color:#fff;padding:6px 10px;font-size:13px}
+.pbox.has #pmsg:empty{display:none}
+.pbox.has .row{position:absolute;left:0;right:0;bottom:0;margin:0;padding:48px 12px 14px;justify-content:center;gap:8px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));pointer-events:auto}
+.pbox.has .row .btn{background:rgba(29,28,27,.8);color:#fff;border:1px solid rgba(255,255,255,.75);min-height:38px}
+.mrow .th:has(.bm){background:transparent;border:1px solid var(--line);box-sizing:border-box}
+.bm{display:block;position:relative;height:48px;aspect-ratio:224/366;background:light-dark(#dedad4,#45433f);-webkit-mask:url(bottle_s.png) center/contain no-repeat;mask:url(bottle_s.png) center/contain no-repeat}
+.bm::after{content:'';position:absolute;inset:0;background:light-dark(#5f5b56,#d8d4ce);-webkit-mask:url(bottle_ci.png) center/contain no-repeat;mask:url(bottle_ci.png) center/contain no-repeat}
+.sglist .bm{height:66px}
+.msw{display:flex;flex-direction:column;align-items:center;gap:5px}
+.msw .md{font-size:12px;color:var(--soft);white-space:nowrap}
+.prod .body{padding:10px 12px 0}
+.prod .buy{margin-top:auto;padding-top:10px}
+.prod .buy .btn{margin:0 -12px;width:calc(100% + 24px);min-height:44px;border:0;border-top:1px solid var(--cu)}
+.back .xic,body.inedit .back .chev{display:none}
+body.inedit .back .xic{display:block}
+body.inedit .back{left:4px}
+.savebar .xbtn{display:none!important}
+.savebar{padding:0!important;background:var(--cu)!important;box-shadow:none!important}
+.savebar .wrap{padding:0!important;flex-direction:column;gap:0;max-width:none}
+.savebar .msg{order:-1;width:100%;flex:none;background:#f1ece4;padding:6px 16px}
+.savebar .msg:empty{display:none}
+.savebar #save{width:100%;min-height:56px;margin:0;padding-bottom:env(safe-area-inset-bottom,0px);border:0;font-size:18px;background:var(--cu);color:#fff}
+nav.main a{padding:0 0 4px!important}
+.prod .selrow{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:6px}
+.prod .selrow select{width:100%}
+.prod .pqty{width:100%;min-height:38px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);font-size:16px;text-align:center;padding:0 4px;-moz-appearance:textfield}
+.prod .pqty::-webkit-inner-spin-button,.prod .pqty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.prod .pqty:focus{outline:none;border-color:var(--cu)}
+.prod select,.prod .pqty{min-height:34px!important;height:34px}
+.prod .buy .btn{min-height:40px!important;height:40px}
+.mlist li.sw{position:relative;overflow:hidden}
+.swdel{position:absolute;top:0;right:0;bottom:0;width:88px;border:0;background:var(--hot);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.swdel.swhide{background:var(--char);color:var(--onchar,#f1ece4);font-size:12px;line-height:1.1;text-align:center}
+.swdel svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.mlist li.sw .mrow,.mlist li.sw .mrow img{-webkit-user-drag:none;user-select:none}
+.mlist li.sw .mrow{position:relative;z-index:1;background:var(--bg);transition:transform .22s ease;touch-action:pan-y;will-change:transform}
+.mlist li.sw.dragging .mrow{transition:none}
+.mlist li.sw.open .mrow{transform:translateX(-88px)}
+.sglist .sgrow{grid-template-columns:64px minmax(0,1fr) auto;cursor:default}
+.sgwhy{font-size:14px;line-height:1.35;margin-top:4px;color:var(--ink)}
+.sglist .mn{margin-top:4px;white-space:normal;overflow:visible;text-overflow:clip;display:block;-webkit-line-clamp:unset}
+.sglist .slog{align-self:center;min-height:34px;padding:0 12px;border:1px solid var(--cu);background:transparent;color:var(--cuDeep);font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.sglist .slog:active{background:var(--cu);color:#fff}
+.sgnote{text-align:center;font-size:13px;color:var(--soft);margin:16px 20px 24px}
+.sgprog{display:flex;justify-content:center;gap:8px;margin:8px 0 18px}
+.sgprog span{width:36px;height:6px;border:1px solid var(--cu)}
+.sgprog span.on{background:var(--cu)}
+/* edit */
+.savebar{bottom:0}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="back" id="backBtn" href="#journal" aria-label="Back to journal"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg><svg class="xic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  <a class="logo" href="#journal" aria-label="Cask & Iron home"><img src="word_d.png" alt="Cask & Iron"></a>
+  <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg><span class="badge bcount" id="burgerCount"></span></button>
+  <div class="navscrim" id="navscrim"></div>
+  <nav class="main" id="mainnav" aria-label="Main">
+   <button type="button" class="navclose" id="navclose" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"/></svg></button>
+   <a href="#journal" id="nav-journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6.5L12 7l2.5-2H21v13h-6.5L12 20l-2.5-2H3z"/><path d="M12 7v13"/></svg><span class="tl">Journal</span></a>
+   <span id="nav-library" hidden></span>
+   <a href="#new" id="nav-new" aria-label="Log a tasting"><span class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17"/></svg></span><span class="tl">Log Tasting</span></a>
+   <a href="#suggestions" id="nav-suggestions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.2h15"/><path d="M6.5 3.2v17.6l5.5-4.4 5.5 4.4V3.2"/></svg><span class="tl">Suggestions</span></a>
+   <a href="#shop" id="nav-shop"><span class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 2.5h11c1.6 3 2.3 6.2 2.3 9.5s-.7 6.5-2.3 9.5h-11C4.9 18.5 4.2 15.3 4.2 12s.7-6.5 2.3-9.5z"/><path d="M5.4 5.6h13.2M5.4 18.4h13.2"/></svg><span class="badge" id="cartCount"></span></span><span class="tl">Shop</span></a>
+  </nav>
+ </div>
+</header>
+
+<main id="app"><div class="band"><div class="wrap"><p class="muted">Opening your journal…</p></div></div></main>
+
+<footer class="foot band">
+ <div class="wrap">
+  <img src="mono_d.png" alt="">
+  <span>Cask & Iron. For the whiskey connoisseur. Please enjoy responsibly.</span>
+ </div>
+</footer>
+
+<div class="cartwrap" id="cartwrap" aria-hidden="true">
+ <div class="scrim" id="scrim"></div>
+ <aside class="cart" role="dialog" aria-label="Your cart">
+  <header><h2>Your Cart</h2><button class="x" id="cartClose" aria-label="Close cart">×</button></header>
+  <ul id="cartList"></ul>
+  <footer>
+   <div class="sum"><span>Subtotal</span><span id="cartSum">$0</span></div>
+   <button class="btn" id="checkout">Checkout</button>
+   <p class="small muted hide" id="checkoutNote">Checkout isn't connected to a payment provider yet, so no order has been placed. Once the store is linked to Shopify or Stripe, this button will take you to payment.</p>
+  </footer>
+ </aside>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn" class="hide">Undo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('app');
+
+/* ---------- tasting sheet vocabulary (from the Cask & Iron sheet) ---------- */
+const VISC=['Thin & Watery','Medium','Thick & Oily'];
+const COLORS=[['Clear','#f3efe0'],['Light Straw','#ead58a'],['Honey','#dfa53e'],['Amber','#c77a24'],['Copper','#a5521e'],['Mahogany','#6a2b14'],['Coffee','#3a2218']];
+const FAM=[
+ ['sweet','Sweet',['Vanilla','Honey','Caramel','Brown Sugar/ Molasses','Maple Syrup','Butterscotch/ Toffee','Chocolate']],
+ ['spice','Spice',['Cinnamon','Cardamom','Black Pepper','Anise','Clove','Mint','Dill']],
+ ['fruit','Fruit',['Lemon/ Orange','Apple/ Pear','Apricot/ Peach','Grape/ Melon','Strawberry/ Rhubarb','Blackberry/ Blueberry','Plum/ Cherry']],
+ ['floral','Floral',['Honeysuckle','Pollen','Field/ Meadow Flowers','Lavender','Rose Petals']],
+ ['earthy','Earthy',['Soil/ Mushrooms','Grass/ Hay','Dry Leaves','Tea','Tobacco','Leather']],
+ ['wood','Wood & Nuts',['Oak','Cedar','Pine','Walnut','Pecan','Hazelnut','Almond','Peanut']],
+ ['grains','Grains',['Corn','Wheat','Oat','Rye']]
+];
+const FINISH=['Short','Medium','Long'];
+const MOUTH=['Thin & Watery','Moderate','Slightly Textured','Silky & Creamy','Thick & Oily'];
+const NOTES=[['appearance','Appearance'],['nose','Nose'],['taste','Taste'],['finish','Finish']];
+const NICON={
+ appearance:'<svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+ nose:'<svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2c0 6.5-1.6 10-4.6 14-.8 1.1-.1 2.6 1.3 2.6h4.3c1.8 0 3 1.3 3 3.2"/><path d="M14 8.5c1.9.9 3.2 2.4 3.7 4.3M16 4.5c3 1.5 4.9 3.9 5.5 7"/></svg>',
+ taste:'<svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5h6c0 3 3.2 5 3.2 9.2 0 3.2-2.4 5-4.4 5.9V19.5H17.5V21.5H6.5V19.5H10.2V17.6C8.2 16.7 5.8 14.9 5.8 11.7 5.8 7.5 9 5.5 9 2.5z"/><path d="M6.3 12.2h11.4"/></svg>',
+ bottle:'<svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v4.2c2.6.9 4 2.9 4 5.6V21a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-9.2c0-2.7 1.4-4.7 4-5.6z"/><path d="M9.5 4.5h5M8.5 13h7v5h-7z"/></svg>',
+ finish:'<svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11"/><path d="M7.5 3c0 4.5 4.5 6 4.5 9s-4.5 4.5-4.5 9M16.5 3c0 4.5-4.5 6-4.5 9s4.5 4.5 4.5 9"/><path d="M10 18.5h4"/></svg>'
+};
+
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})};
+const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const blank=()=>({id:newId(),photo:'',photoData:'',name:'',distillery:'',age:'',abv:'',date:today(),sampled:[],ncf:'',rating:'',notes:{},visc:null,color:null,finish:null,mouth:null,fl:{},c7:true,created:Date.now()});
+const num=v=>typeof v==='number'&&isFinite(v)?Math.max(0,Math.min(100,v)):null;
+const clean=o=>{ // normalise a stored entry
+ const e=Object.assign(blank(),o||{});
+ e.id=String(e.id||'');e.notes=e.notes&&typeof e.notes==='object'?e.notes:{};e.fl=e.fl&&typeof e.fl==='object'?e.fl:{};
+ e.photo=typeof e.photo==='string'?e.photo:'';e.fx=num(e.fx)??50;e.fy=num(e.fy)??50;e.photoData=typeof e.photoData==='string'?e.photoData:'';
+ const fl={};FAM.forEach(([k,,items])=>{const f=e.fl[k];if(!f||typeof f!=='object')return;const o={n:null,t:null};
+  ['n','t'].forEach(w=>{let v=f[w];if(Array.isArray(v))v=v.length?v.reduce((a,i)=>a+i,0)/v.length/(items.length-1)*100:null;o[w]=num(v)});
+  if(o.n!=null||o.t!=null)fl[k]=o});e.fl=fl;
+ e.aiSet=Array.isArray(e.aiSet)?e.aiSet.filter(x=>typeof x==='string').slice(0,40):[];
+ e.sampled=Array.isArray(e.sampled)?e.sampled.filter(x=>['Neat','Water','Ice'].includes(x)):[];
+ ['visc','color','finish','mouth'].forEach(k=>e[k]=num(e[k]));
+ if(!(o&&o.c7)&&e.color!=null)e.color=Math.round(e.color*5/6*10)/10; // scale gained Coffee: keep old picks on the same shade
+ e.c7=true;
+ return e};
+const fp=e=>` style="object-position:${num(e.fx)??50}% ${num(e.fy)??50}%"`;
+const photoSrc=e=>{if(e.photo&&/^[\w-]+$/.test(e.photo))return '/_blob/'+e.photo;if(typeof e.photoData==='string'&&e.photoData.startsWith('data:image/jpeg;base64,'))return e.photoData;return ''};
+const near=(items,v)=>v==null?'':items[Math.round(v/100*(items.length-1))].replace('/ ','/');
+const famCount=(e,k)=>{const f=e.fl[k]||{};return (f.n!=null?1:0)+(f.t!=null?1:0)};
+const topNotes=e=>{const out=[];FAM.forEach(([k,,items])=>{const f=e.fl[k]||{};['n','t'].forEach(w=>{const x=near(items,f[w]);if(x&&!out.includes(x))out.push(x)})});return out};
+const colorAt=v=>{if(v==null)return '#a97c50';const p=v/100*(COLORS.length-1),i=Math.min(COLORS.length-2,Math.floor(p)),t=p-i;
+ const h=c=>[1,3,5].map(j=>parseInt(c.slice(j,j+2),16));const a=h(COLORS[i][1]),b=h(COLORS[i+1][1]);
+ return 'rgb('+a.map((x,j)=>Math.round(x+(b[j]-x)*t)).join(',')+')'};
+const colorName=v=>v==null?'':COLORS[Math.round(v/100*(COLORS.length-1))][0];
+
+/* bottle silhouette, tinted by the recorded colour */
+const BOTTLES=[
+ 'M14 2h12v10h-12zM15 13h10c0 6 9 8 9 18v52c0 3-2 5-5 5h-18c-3 0-5-2-5-5v-52c0-10 9-12 9-18z',
+ 'M16 2h8v20c8 4 12 10 12 18v44c0 3-2 4-4 4h-24c-2 0-4-1-4-4v-44c0-8 4-14 12-18z',
+ 'M15 2h10v14c0 2 9 4 9 10v58c0 2-2 4-4 4h-20c-2 0-4-2-4-4v-58c0-6 9-8 9-10z'
+];
+const bottle=(v,shape=0)=>`<svg viewBox="0 0 40 90" aria-hidden="true"><path d="${BOTTLES[shape%3]}" fill="${colorAt(v)}" stroke="rgba(0,0,0,.35)" stroke-width="1"/><path d="M10 44h20v22h-20z" fill="#fff" opacity=".85"/><path d="M13 50h14M13 55h10M13 60h12" stroke="#a97c50" stroke-width="2"/></svg>`;
+const shapeOf=id=>[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0);
+
+/* ---------- storage: private per person (db), device fallback ---------- */
+const store={items:new Map(),ready:false,mode:'loading',col:null};
+const LKEY='ci.tastings.v1';
+const loadLocal=()=>{try{const a=JSON.parse(localStorage.getItem(LKEY)||'[]');a.forEach(o=>{const e=clean(o);if(/^[a-z0-9]+$/i.test(e.id))store.items.set(e.id,e)})}catch(_){}};
+const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify([...store.items.values()]))}catch(_){}};
+async function saveEntry(e){
+ store.items.set(e.id,e);
+ if(store.mode==='db'){await store.col.doc(e.id).set(JSON.parse(JSON.stringify(e)))}else saveLocal();
+}
+async function removeEntry(id){
+ store.items.delete(id);
+ if(store.mode==='db')await store.col.doc(id).delete();else saveLocal();
+}
+function goLocal(){if(store.mode!=='loading')return;store.mode='local';loadLocal();lib.items=new Map();libLoadLocal();store.ready=true;render()}
+let dbTimer;
+const initDb=async()=>{dbTimer=setTimeout(goLocal,10000);
+ try{
+  const c=window.claude;if(!c||!c.use)throw 0;
+  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+  if(!db||!user)throw 0;
+  const uid=await user.id();if(!uid)throw 0;
+  if(store.mode!=='loading')return;
+  store.col=db.collection('data/users/'+uid);
+  try{libSubscribe(db,uid)}catch(_){libLoadLocal()}
+  store.col.onSnapshot(snap=>{
+   clearTimeout(dbTimer);
+   if(store.mode==='local')return;
+   store.mode='db';const m=new Map();
+   snap.docs.forEach(d=>{const e=clean(d.data());e.id=d.id||e.id;if(/^[a-z0-9]+$/i.test(e.id))m.set(e.id,e)});
+   store.items=m;store.ready=true;
+   if(!editing()||!draft)render();
+  },()=>{clearTimeout(dbTimer);goLocal()});
+ }catch(_){clearTimeout(dbTimer);goLocal()}
+};
+const editing=()=>/^(new|edit-)/.test(location.hash.slice(1));
+
+/* ---------- sample (not saved) ---------- */
+const SAMPLE=clean({id:'sample',name:'Ironbridge 12 Year',distillery:'Ironbridge Distilling Co.',age:'12 years',abv:'46',date:today(),sampled:['Neat','Water'],ncf:'Yes',rating:'88',
+ notes:{appearance:'Deep gold with long, slow legs that cling to the glass.',nose:'Warm honey and vanilla up front, baked apple behind it, then a thread of cinnamon and fresh-cut oak. A drop of water opens up orange peel.',taste:'Caramel and toffee on entry, turning to black pepper and clove mid-palate. Ripe pear keeps it bright. Toasted pecan underneath.',finish:'Medium-long and drying, with oak spice, a little leather and a last note of dark chocolate.'},
+ visc:62,color:58,finish:72,mouth:70,
+ fl:{sweet:{n:15,t:72},spice:{n:5,t:40},fruit:{n:18,t:25},earthy:{n:null,t:95},wood:{n:5,t:55},grains:{n:null,t:100}}});
+
+/* ---------- scales ---------- */
+function lineScale(key,title,labels,v,edit,isColor){
+ const n=labels.length;
+ const lab=`<div class="nt"><span></span><div class="labels ${n>4?'many':''}" style="--n:${n}">${labels.map((l,i)=>`<span style="--f:${i/(n-1)}">${labHtml(l)}</span>`).join('')}</div></div>`;
+ if(edit){
+  return `<div class="scale${key==='visc'||key==='color'?' ap':''}" style="--n:${n}"><h3 id="h-${key}">${esc(title)}</h3>
+   <div class="nt"><span></span><div class="range ${v==null?'unset':''}"><div class="track ${isColor?'color':''}" style="margin:0" aria-hidden="true">${isColor?'':labels.map((_,i)=>`<span class="tk" style="left:${i/(n-1)*100}%"></span>`).join('')}</div>
+   <input type="range" id="r-${key}" data-k="${key}" min="0" max="100" step="1" value="${v??50}" aria-labelledby="h-${key}"></div></div>
+   ${lab}<button type="button" class="clr ${v==null?'hide':''}" data-clear="${key}" aria-label="Reset ${esc(title.toLowerCase())}">Reset</button></div>`;
+ }
+ return `<div class="scale${key==='visc'||key==='color'?' ap':''}" style="--n:${n}"><h3>${esc(title)}</h3>
+  <div class="nt"><span></span><div class="track ${isColor?'color':''}">${isColor?'':labels.map((_,i)=>`<span class="tk" style="left:${i/(n-1)*100}%"></span>`).join('')}${v==null?'':`<span class="mk" style="left:${v}%${isColor?';background:'+colorAt(v):''}"></span>`}</div></div>
+  ${lab}${v==null?'<p class="small muted" style="text-align:center;margin:4px 0 0">Not recorded</p>':''}</div>`;
+}
+function famScale(k,title,items,f,edit){
+ const n=items.length;f=f||{};
+ const ticks=items.map((_,i)=>`<span class="tk" style="left:${i/(n-1)*100}%"></span>`).join('');
+ const row=(w,L)=>{const v=f[w]??null,W=w==='n'?'Nose':'Taste';
+  return `<div class="nt"><b title="${W}">${L}</b>${edit
+   ?`<div class="range fr ${w} ${v==null?'unset':''}" style="--n:${n}"><div class="track" aria-hidden="true">${ticks}</div><input type="range" id="r-${k}-${w}" data-fk="${k}" data-w="${w}" min="0" max="100" step="1" value="${v??50}" aria-label="${esc(title)}, ${W.toLowerCase()}"></div>`
+   :`<div class="track fr" style="--n:${n}">${ticks}${v==null?'':`<span class="mk ${w}" style="left:${v}%" aria-label="${W}: ${esc(near(items,v))}"></span>`}</div>`}</div>`};
+ const sel=new Set(['n','t'].filter(w=>f[w]!=null).map(w=>Math.round(f[w]/100*(n-1))));
+ const rd=`<p class="rd" id="rd-${k}">${['n','t'].map(w=>f[w]!=null?`<span><i class="${w}"></i>${w==='n'?'Nose':'Taste'}: <b>${esc(near(items,f[w]))}</b></span>`:'').join('')||(edit?'':'<span class="muted">Not recorded</span>')}${edit&&(f.n!=null||f.t!=null)?`<button type="button" class="clr rs" data-fclear="${k}" aria-label="Reset ${esc(title.toLowerCase())}">Reset</button>`:''}</p>`;
+ return `<div class="scale fam ${edit?'edit':''}"><h3>${esc(title)}</h3>${row('n','N')}${row('t','T')}
+  <div class="nt"><span></span><div class="labels hit" style="--n:${n}">${items.map((it,i)=>`<span class="${sel.has(i)?'sel':''}" style="--f:${i/(n-1)}">${labHtml(it)}</span>`).join('')}</div></div>
+  ${rd}</div>`;
+}
+
+/* ---------- views ---------- */
+let q='',sort='recent',fam='',sgQ='',sgSort='match',sgFam='';
+function journal(){
+ const all=[...store.items.values()];
+ const n=all.length,rated=all.filter(e=>e.rating!==''&&isFinite(+e.rating));
+ const avg=rated.length?Math.round(rated.reduce((a,e)=>a+ +e.rating,0)/rated.length):null;
+ const best=rated.slice().sort((a,b)=>+b.rating-+a.rating)[0];
+ const local=store.mode==='local'?`<p class="mnote">Saved in this browser only, because your Claude account couldn't be reached from this view.</p>`:'';
+ let html=`<section class="mhead"><h1>Tasting Journal</h1>${n?`<p class="mlede">${n} ${n===1?'pour':'pours'} logged</p>`:''}</section>`;
+ if(!n){
+  return html+`<section class="mempty"><img src="bottle_l.png" alt=""><h2>No Pours Logged Yet</h2><p>Pour a dram and work down the sheet.<br>Every bottle gets its own tasting note.</p><ul class="mfeat"><li><div class="fh">${NICON.bottle}<b>Bottle</b></div><span>Name, distillery, age and proof</span></li><li><div class="fh">${NICON.appearance}<b>Appearance</b></div><span>Colour and how it moves in the glass</span></li><li><div class="fh">${NICON.nose}<b>Nose</b></div><span>The aromas you pick up first</span></li><li><div class="fh">${NICON.taste}<b>Taste</b></div><span>Flavours across the palate</span></li><li><div class="fh">${NICON.finish}<b>Finish</b></div><span>How long it lingers, and on what</span></li></ul>
+   <a class="btn wide" href="#new">Log Your First Tasting</a><a class="tlink" href="#sample">See an example note</a>${local}</section>`;
+ }
+ html+=`<section class="mstats"><div><b>${n}</b><span>Journal Entries</span></div><div><b>${avg??'–'}</b><span>Avg Score</span></div><div><b>${best?esc(best.rating):'–'}</b><span>Top Score</span></div></section>`;
+ const usedFam=FAM.filter(([k])=>all.some(e=>famCount(e,k)));
+ let list=all.filter(e=>{
+  if(fam&&!famCount(e,fam))return false;
+  if(!q)return true;const s=(e.name+' '+e.distillery+' '+topNotes(e).join(' ')+' '+Object.values(e.notes).join(' ')).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w=>s.includes(w))});
+ list.sort(sort==='rating'?(a,b)=>(+b.rating||0)-(+a.rating||0):sort==='name'?(a,b)=>a.name.localeCompare(b.name):sort==='abv'?(a,b)=>(+b.abv||0)-(+a.abv||0):(a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created);
+ html+=`<section class="mtools"><label class="msearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input type="search" id="q" placeholder="Search" aria-label="Search" value="${esc(q)}"></label>
+  <select id="sort" aria-label="Sort"><option value="recent">Recent</option><option value="rating">Top rated</option><option value="abv">Strongest</option><option value="name">A–Z</option></select></section>
+  ${usedFam.length?`<div class="mchips" role="group" aria-label="Filter by flavour family"><button class="chip" data-fam="" aria-pressed="${!fam}">All</button>${usedFam.map(([k,t])=>`<button class="chip" data-fam="${k}" aria-pressed="${fam===k}">${esc(t)}</button>`).join('')}</div>`:''}
+  <ul class="mlist" id="grid">${list.map(card).join('')||'<li class="none">Nothing matches that search.</li>'}</ul>${local?`<div class="mpad">${local}</div>`:''}`;
+ return html;
+}
+const SUGG=[
+ {id:'blantons',name:"Blanton's Single Barrel",dist:'Buffalo Trace',abv:'46.5',t:['sweet','fruit','spice'],g:'rye',why:'Honeyed citrus and baking spice'},
+ {id:'rockhill',name:'Rock Hill Farms',dist:'Buffalo Trace',abv:'50',t:['sweet','fruit','wood'],g:'rye',why:'Cherry, caramel and soft oak'},
+ {id:'eaglerare',name:'Eagle Rare 10 Year',dist:'Buffalo Trace',abv:'45',t:['sweet','fruit','wood'],g:'rye',why:'Toffee, orange peel and leather'},
+ {id:'stagg',name:'Stagg',dist:'Buffalo Trace',abv:'64.5',t:['sweet','wood','earthy','spice'],g:'rye',why:'Big dark cherry and chocolate'},
+ {id:'wellersr',name:'Weller Special Reserve',dist:'Buffalo Trace',abv:'45',t:['sweet','fruit'],g:'wheat',why:'Soft wheated honey and vanilla'},
+ {id:'larcenybp',name:'Larceny Barrel Proof',dist:'Heaven Hill',abv:'62',t:['sweet','wood','spice'],g:'wheat',why:'Bread pudding and cinnamon'},
+ {id:'makerscs',name:"Maker's Mark Cask Strength",dist:"Maker's Mark",abv:'55',t:['sweet','fruit','wood'],g:'wheat',why:'Caramel, vanilla and red fruit'},
+ {id:'fourrosessb',name:'Four Roses Single Barrel',dist:'Four Roses',abv:'50',t:['fruit','floral','spice'],g:'rye',why:'Ripe plum, rose and pepper'},
+ {id:'rarebreed',name:'Wild Turkey Rare Breed',dist:'Wild Turkey',abv:'58.4',t:['spice','wood','sweet'],g:'rye',why:'Bold spice, orange and oak'},
+ {id:'russellssb',name:"Russell's Reserve Single Barrel",dist:'Wild Turkey',abv:'55',t:['spice','wood','earthy'],g:'rye',why:'Tobacco, leather and black pepper'},
+ {id:'mckenna10',name:'Henry McKenna 10 Year',dist:'Heaven Hill',abv:'50',t:['wood','sweet','earthy'],g:'rye',why:'Bottled-in-bond oak and caramel'},
+ {id:'of1920',name:'Old Forester 1920',dist:'Old Forester',abv:'57.5',t:['sweet','fruit','spice'],g:'rye',why:'Dark chocolate and cherry'},
+ {id:'bookers',name:"Booker's",dist:'Jim Beam',abv:'63',t:['wood','earthy','sweet'],g:'rye',why:'Peanut brittle and charred oak'},
+ {id:'knob12',name:'Knob Creek 12 Year',dist:'Jim Beam',abv:'50',t:['wood','earthy','spice'],g:'rye',why:'Roasted nuts and deep oak'}
+];
+const SUGG_MIN=3;
+let sgHide=new Set();try{sgHide=new Set(JSON.parse(localStorage.getItem('ci.sugghide')||'[]'))}catch(_){}
+const saveHide=()=>{try{localStorage.setItem('ci.sugghide',JSON.stringify([...sgHide]))}catch(_){}};
+function suggestions(all,full){
+ const rated=all.filter(e=>e.rating!==''&&+e.rating>=85);const pool=rated.length?rated:all;
+ const prof={},dist={};let wheat=0,rye=0;
+ pool.forEach(e=>{const w=e.rating!==''?Math.max(1,(+e.rating-80)/5):1;
+  FAM.forEach(([k])=>{if(famCount(e,k))prof[k]=(prof[k]||0)+w});
+  const g=e.fl.grains||{};[g.n,g.t].forEach(v=>{if(v==null)return;if(Math.round(v/100*3)===1)wheat+=w;if(Math.round(v/100*3)===3)rye+=w});
+  const d=(e.distillery||'').toLowerCase();if(d)dist[d]=(dist[d]||0)+w});
+ const have=new Set(all.map(e=>(e.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')));
+ const pick=s=>{const ds=Object.keys(dist).find(d=>d.includes(s.dist.toLowerCase())||s.dist.toLowerCase().includes(d.replace(/ distill.*$/,'')));
+  let sc=s.t.reduce((a,k)=>a+(prof[k]||0),0)+(ds?dist[ds]*1.5:0)+(s.g==='wheat'?wheat:rye)*1.2;
+  const by=pool.slice().sort((a,b)=>(+b.rating||0)-(+a.rating||0)).find(e=>ds&&(e.distillery||'').toLowerCase()===ds)||pool.slice().sort((a,b)=>(+b.rating||0)-(+a.rating||0))[0];
+  return {...s,sc,by}};
+ return SUGG.filter(s=>!sgHide.has(s.id)&&!have.has(s.name.toLowerCase().replace(/[^a-z0-9]/g,''))).map(pick).sort((a,b)=>b.sc-a.sc).filter((x,i,arr)=>full||arr.slice(0,i).filter(y=>y.dist===x.dist).length<2).slice(0,full?99:6);
+}
+function suggPage(){
+ const all=[...store.items.values()];const n=all.length;
+ let html=`<section class="mhead"><h1>Suggestions</h1><p class="mlede">Bottles picked from your top-rated pours.</p></section>`;
+ if(n<SUGG_MIN){const left=SUGG_MIN-n;
+  return html+`<section class="mempty sgempty"><div class="sgprog" aria-label="${n} of ${SUGG_MIN} tastings logged">${Array.from({length:SUGG_MIN},(_,i)=>`<span class="${i<n?'on':''}"></span>`).join('')}</div><h2>Log ${left} More ${left===1?'Tasting':'Tastings'}</h2><p>Once you've logged ${SUGG_MIN} pours, we'll suggest bottles that match what you like: the flavours, the grain and the distilleries you rate highest.</p><a class="btn wide" href="#new">Log a Tasting</a></section>`}
+ const filtered=sgQ||sgFam;
+ let list=suggestions(all,filtered);
+ if(!list.length&&!filtered)return html+`<section class="mempty"><h2>You've Tried Them All</h2><p>Every bottle on our list is already in your journal. Check back soon.</p></section>`;
+ if(sgFam)list=list.filter(s=>sgFam==='wheat'||sgFam==='rye'?s.g===sgFam:s.t.includes(sgFam));
+ if(sgQ){const ws=sgQ.toLowerCase().split(/\s+/).filter(Boolean);list=list.filter(s=>{const t=(s.name+' '+s.dist+' '+s.why+' '+s.t.map(k=>(FAM.find(f=>f[0]===k)||[,''])[1]).join(' ')).toLowerCase();return ws.every(w=>t.includes(w))})}
+ if(sgSort==='abv')list.sort((a,b)=>+b.abv-+a.abv);else if(sgSort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));else if(sgSort==='dist')list.sort((a,b)=>a.dist.localeCompare(b.dist)||b.sc-a.sc);
+ const pref={};all.forEach(e=>{const w=e.rating!==''&&isFinite(+e.rating)?Math.max(1,(+e.rating-70)/5):1;
+  FAM.forEach(([k])=>{if(k!=='grains'&&famCount(e,k))pref[k]=(pref[k]||0)+famCount(e,k)*w});
+  const g=e.fl.grains||{};[g.n,g.t].forEach(v=>{if(v==null)return;const i=Math.round(v/100*3);if(i===1)pref.wheat=(pref.wheat||0)+w;if(i===3)pref.rye=(pref.rye||0)+w})});
+ const opts=[...FAM.filter(([k])=>k!=='grains'&&SUGG.some(s=>s.t.includes(k))).map(([k,t])=>[k,t]),['wheat','Wheated'],['rye','High Rye']];
+ const chips=[['','All'],...opts.map((c,i)=>[c,i]).sort((a,b)=>(pref[b[0][0]]||0)-(pref[a[0][0]]||0)||a[1]-b[1]).map(x=>x[0])];
+ html+=`<section class="mtools"><label class="msearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input type="search" id="sgq" placeholder="Search" aria-label="Search suggestions" value="${esc(sgQ)}"></label>
+  <select id="sgsort" aria-label="Sort suggestions"><option value="match"${sgSort==='match'?' selected':''}>For You</option><option value="abv"${sgSort==='abv'?' selected':''}>Strongest</option><option value="name"${sgSort==='name'?' selected':''}>A–Z</option><option value="dist"${sgSort==='dist'?' selected':''}>Distillery</option></select></section>
+  <div class="mchips" role="group" aria-label="Filter suggestions by flavour">${chips.map(([k,t])=>`<button class="chip" data-sgfam="${k}" aria-pressed="${sgFam===k}">${esc(t)}</button>`).join('')}</div>`;
+ if(!list.length)return html+`<ul class="mlist sglist" id="sggrid"><li class="none">No suggestions match that filter.</li></ul>`;
+ return html+`<ul class="mlist sglist" id="sggrid">${list.map(s=>`<li class="sw"><button class="swdel swhide" type="button" data-sghide="${s.id}" tabindex="-1" aria-label="Don't suggest ${esc(s.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/></svg><span>Not for Me</span></button><div class="mrow sgrow"><div class="th"><span class="bm" aria-hidden="true"></span></div><div class="mb"><h3>${esc(s.name)}</h3><div class="mm">${esc(s.dist)} · ${esc(s.abv)}%</div><div class="sgwhy">${esc(s.why)}</div>${s.by?`<div class="mn">Because you liked ${esc(s.by.name)}</div>`:''}</div><button type="button" class="slog" data-sugg="${s.id}" aria-label="Log ${esc(s.name)}">Log It</button></div></li>`).join('')}</ul><p class="sgnote">Swipe a bottle left if it's not for you.<br>Suggestions update as you log and rate more pours.</p>`;
+}
+const shortDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return '';const [y,m,d]=s.split('-').map(Number);const o={month:'short',day:'numeric'};if(y!==new Date().getFullYear())o.year='2-digit';return new Date(y,m-1,d).toLocaleDateString('en-US',o)};
+function card(e){
+ const spec=[e.age,e.abv?e.abv+'%':''].filter(Boolean).map(esc).join(' · ');const meta=[e.distillery?esc(e.distillery):'',spec].filter(Boolean).join('<br>');
+ const ps=photoSrc(e);const notes=topNotes(e).slice(0,3);
+ return `<li class="sw"><button class="swdel" type="button" data-swdel="${e.id}" tabindex="-1" aria-label="Delete ${esc(e.name||'Untitled Bottle')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Delete</span></button><a class="mrow" href="#note-${e.id}" draggable="false"><div class="th">${ps?`<img src="${esc(ps)}" alt="" loading="lazy"${fp(e)}>`:'<span class="bm" aria-hidden="true"></span>'}</div>
+  <div class="mb"><h3>${esc(e.name||'Untitled Bottle')}</h3><div class="mm">${meta||esc(fmtDate(e.date))}</div>${notes.length?`<div class="mn">${notes.map(esc).join(' · ')}</div>`:''}</div>
+  <div class="msw"><div class="ms${e.rating===''?' none':''}" aria-label="Score ${e.rating!==''?esc(e.rating):'not set'}">${e.rating!==''?esc(e.rating):'NR'}</div>${shortDate(e.date)?`<span class="md">${shortDate(e.date)}</span>`:''}</div></a></li>`;
+}
+
+function sheetLeft(e,edit,after=''){
+ const f=(k,label,cls='',type='text',extra='')=>`<div class="${cls}"><label class="lbl" for="f-${k}">${label}</label>${edit?`<input id="f-${k}" data-k="${k}" type="${type}" value="${esc(e[k])}" ${extra}>`:`<div class="val">${esc(k==='date'?fmtDate(e[k]):k==='abv'&&e[k]?e[k]+'%':e[k])||'&nbsp;'}</div>`}</div>`;
+ const opt=(k,vals,multi)=>edit?`<div class="opts" role="group">${vals.map(v=>`<button type="button" class="opt" data-opt="${k}" data-v="${v}" data-multi="${multi?1:''}" aria-pressed="${multi?e[k].includes(v):e[k]===v}">${v}</button>`).join('')}</div>`
+  :`<div class="opts val">${vals.map(v=>{const on=multi?e[k].includes(v):e[k]===v;return on?`<span class="on">${v}</span>`:''}).join(' ')||'<span class="muted">–</span>'}</div>`;
+ const ps=photoSrc(e);
+ const ph=edit?`<div class="pbox${ps?' has':''}"><div class="pv" id="pv">${ps?`<img src="${esc(ps)}" alt="Bottle photo"${fp(e)}>`:`<img class="defb" src="bottle_w.png" alt="">`}</div>
+  <div class="pinfo">${ps?'':'<span class="lbl">Bottle Photo</span>'}<span class="small muted" id="pmsg">${ps?'':(ai?'Upload or snap a photo of your bottle (JPEG or PNG) and Claude will fill in the details.':'Upload or snap a photo of your bottle (JPEG or PNG).')}</span>
+  <div class="row"><label class="btn ghost" for="photoIn">${ps?'Replace Photo':'Add Photo'}<input type="file" id="photoIn" accept="image/*"></label>${ps?'<button type="button" class="btn ghost" id="photoRm">Remove</button>':''}</div></div></div>`
+  :'';
+ return `<div><h2>Bottle Information &amp; Notes</h2>${ph}
+  <div class="fields">
+   ${f('name','Bottle Name','w3','text','autocomplete="off" placeholder="e.g. Distillery 12 Year"')}
+   ${edit?`<div class="w3"><label class="lbl" for="f-distillery">Distillery</label><div class="drow"><input id="f-distillery" data-k="distillery" type="text" value="${esc(e.distillery)}" autocomplete="off"></div><p class="small muted dmsg" id="dmsg" aria-live="polite"></p></div>`:f('distillery','Distillery','w3')}
+   ${f('age','Bottle Age','','text','placeholder="e.g. 12 years"')}
+   ${f('abv','Strength %','','number','min="0" max="100" step="0.1" inputmode="decimal"')}
+   ${f('date','Date Sampled','','date')}
+   <div><span class="lbl">Sampled</span>${opt('sampled',['Neat','Water','Ice'],true)}</div>
+   <div><span class="lbl">Non-Chill Filtered</span>${opt('ncf',['Yes','No','?'],false)}</div>
+   ${f('rating','Overall Rating','','number','min="0" max="100" step="1" inputmode="numeric" placeholder="out of 100"')}
+  </div>
+  <div class="notes">${NOTES.map(([k,t])=>`<div class="nh"><label class="lbl" for="n-${k}">${NICON[k]||""}${t}</label>${edit?`<button type="button" class="mic" data-mic="${k}" aria-pressed="${dictKey===k}" aria-label="Dictate ${t.toLowerCase()} notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg></button>`:''}</div>${edit?`<textarea id="n-${k}" data-note="${k}" rows="4">${esc(e.notes[k]||'')}</textarea><p class="pt" id="pt-${k}" aria-live="polite"></p>`:`<div class="txt ${e.notes[k]?'':'none'}">${esc(e.notes[k]||'No notes')}</div>`}`).join('')}</div>${after}</div>`;
+}
+function sheetRight(e,edit){
+ return `<div>${edit?'<p class="small muted fillmsg" id="fillMsg" aria-live="polite"></p>':''}<section class="sec"><h2>Appearance</h2>
+  ${lineScale('visc','Viscosity',VISC,e.visc,edit)}
+  ${lineScale('color','Color',COLORS.map(c=>c[0]),e.color,edit,true)}</section>
+  <section class="sec"><h2>Nose &amp; Taste</h2><div class="key">${edit?'<span><i style="background:var(--cu)"></i>Drag N for the nose, <i style="background:var(--ink);margin-left:4px"></i>T for the taste</span>':'<span><i style="background:var(--cu)"></i>N: nose</span><span><i style="background:var(--ink)"></i>T: taste</span>'}</div>
+  ${FAM.map(([k,t,items])=>famScale(k,t,items,e.fl[k],edit)).join('')}</section>
+  <section class="sec"><h2>Finish &amp; Mouthfeel</h2>
+  ${lineScale('finish','Finish',FINISH,e.finish,edit)}
+  ${lineScale('mouth','Mouthfeel',MOUTH,e.mouth,edit)}</section></div>`;
+}
+function notePage(e,isSample){
+ const meta=[e.distillery,e.age,e.abv?e.abv+'%':''].filter(Boolean).map(esc).join(' · ');
+ const prof=FAM.map(([k,t,items])=>{const f=e.fl[k]||{};return `<div class="prow"><span>${esc(t)}</span><span>${f.n!=null?esc(near(items,f.n)):'<span class="muted">–</span>'}</span><span>${f.t!=null?esc(near(items,f.t)):'<span class="muted">–</span>'}</span></div>`}).join('');
+ const score=`<div class="big">${e.rating!==''?esc(e.rating):'–'}<small>overall / 100</small></div>`;
+ return `${isSample?'<div class="sample">Example tasting note. It is not saved to your journal.</div>':''}
+ <section class="band sheetbar hasph"><div class="wrap">${photoSrc(e)?`<div class="phw"><img class="ph" src="${esc(photoSrc(e))}" alt=""${fp(e)}>${score}</div>`:`<div class="phw phdef"><img class="defb" src="bottle_w.png" alt="">${score}</div>`}
+  <div><h1>${esc(e.name||'Untitled Bottle')}</h1><div class="sub">${meta}${e.date?' · tasted '+esc(fmtDate(e.date)):''}${e.color!=null?' · '+esc(colorName(e.color)):''}</div>
+  <div class="mact">${isSample?`<a class="btn wide" href="#new">Log Your Own</a>`:`<a href="#edit-${e.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Edit</a><button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v8h14v-8"/></svg>Share</button><button type="button" id="del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 14h8l1-14"/></svg>Delete</button>`}</div>
+  <div id="confirmBox"></div></div>
+  </div></section>
+ <section class="band"><div class="wrap"><div class="sheet">${sheetLeft(e,false,`<h2 style="margin-top:32px">Flavour Profile</h2><div class="profile"><div class="prow ph"><span></span><span><i class="n"></i>Nose</span><span><i class="t"></i>Taste</span></div>${prof}</div>`)}<div>
+  ${sheetRight(e,false)}</div></div></div></section>`;
+}
+
+let draft=null,dirty=false;
+function editPage(){
+ const e=draft;const isNew=!store.items.has(e.id);
+ return `<section class="band" style="padding-top:20px;padding-bottom:24px"><div class="wrap">
+  <form id="sheet" class="sheet" novalidate>${sheetLeft(e,true)}${sheetRight(e,true)}</form></div></section>
+  <div class="savebar"><div class="wrap"><a class="xbtn" href="${isNew?'#journal':'#note-'+e.id}" aria-label="Cancel" title="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></a><span class="msg" id="saveMsg" aria-live="polite"></span>
+  <button class="btn" id="save" type="button">Save Tasting</button></div></div>`;
+}
+
+/* ---------- shop ---------- */
+const IMG=(h,x,y,w)=>`<image href="${h}" x="${x}" y="${y}" width="${w}"/>`;
+const PRODUCTS=[
+ {id:'glencairn',name:'Glencairn Tasting Glasses, Pair',price:34,desc:'The nosing glass the tasting sheet was written for, etched with the CI monogram.',art:`<svg viewBox="0 0 200 150"><ellipse cx="70" cy="138" rx="34" ry="6" fill="rgba(0,0,0,.12)"/><ellipse cx="135" cy="138" rx="34" ry="6" fill="rgba(0,0,0,.12)"/><g fill="rgba(255,255,255,.55)" stroke="#8d8b88" stroke-width="2"><path d="M52 20h36c0 20 14 34 14 58c0 22-12 34-32 34s-32-12-32-34c0-24 14-38 14-58z"/><path d="M58 112h24v12h14v10h-52v-10h14z"/></g><path d="M40 82c6 26 54 26 60 0c-2 18-12 28-30 28s-28-10-30-28z" fill="#c77a24" opacity=".85"/>${IMG('mono_l.png',60,42,20)}<g fill="rgba(255,255,255,.55)" stroke="#8d8b88" stroke-width="2"><path d="M117 20h36c0 20 14 34 14 58c0 22-12 34-32 34s-32-12-32-34c0-24 14-38 14-58z"/><path d="M123 112h24v12h14v10h-52v-10h14z"/></g>${IMG('mono_l.png',125,42,20)}</svg>`},
+ {id:'flask',name:'Hip Flask, 8 oz',price:42,desc:'Brushed stainless steel with a captive cap and a leather wrap stamped with the bottle mark.',art:`<svg viewBox="0 0 200 150"><ellipse cx="100" cy="140" rx="52" ry="6" fill="rgba(0,0,0,.12)"/><rect x="88" y="6" width="24" height="16" rx="3" fill="#6d6d6e"/><path d="M60 26q40-12 80 0c6 2 8 6 8 12v84c0 8-4 14-12 14h-72c-8 0-12-6-12-14v-84c0-6 2-10 8-12z" fill="#b9bcbf"/><path d="M60 26q40-12 80 0c6 2 8 6 8 12v84c0 8-4 14-12 14h-14v-110z" fill="#9ea1a5"/><rect x="56" y="48" width="96" height="70" rx="4" fill="#5a3b22"/><rect x="62" y="54" width="84" height="58" rx="3" fill="none" stroke="#a97c50" stroke-dasharray="3 3"/>${IMG('bottle_l.png',90,58,28)}</svg>`},
+ {id:'tee',name:'Logo Tee',price:30,sizes:['S','M','L','XL','XXL'],desc:'Heavyweight charcoal cotton with the full Cask & Iron wordmark across the chest.',art:`<svg viewBox="0 0 200 150"><path d="M62 14l22-6c4 8 28 8 32 0l22 6l36 22l-14 26l-20-10v88h-80v-88l-20 10l-14-26z" fill="#404041"/><path d="M84 8c4 10 28 10 32 0" fill="none" stroke="#2c2c2d" stroke-width="4"/><path d="M138 14l36 22l-14 26l-20-10z" fill="#363637"/>${IMG('word_d.png',68,46,64)}</svg>`},
+ {id:'cap',name:'Monogram Cap',price:28,desc:'Washed canvas six-panel with an embroidered CI monogram and copper buckle.',art:`<svg viewBox="0 0 200 150"><ellipse cx="100" cy="130" rx="76" ry="8" fill="rgba(0,0,0,.12)"/><path d="M40 98c0-44 26-72 60-72s60 28 60 72z" fill="#a97c50"/><path d="M100 26c16 0 30 30 30 72h30c0-44-26-72-60-72z" fill="#97693f"/><path d="M30 98h140c10 0 14 16 0 22c-40 10-100 10-140 0c-14-6-10-22 0-22z" fill="#8a5f37"/><circle cx="100" cy="27" r="5" fill="#8a5f37"/>${IMG('mono_l.png',86,46,28)}</svg>`},
+ {id:'hoodie',name:'Barrel-House Hoodie',price:65,sizes:['S','M','L','XL','XXL'],desc:'Brushed-back fleece in oak brown, monogram on the chest, bottle mark on the sleeve.',art:`<svg viewBox="0 0 200 150"><path d="M64 22c6-16 66-16 72 0l40 22l-12 52l-18-6v58h-92v-58l-18 6l-12-52z" fill="#5a3b22"/><path d="M76 20c4 22 44 22 48 0c-10-14-38-14-48 0z" fill="#46301b"/><path d="M90 40v18M110 40v18" stroke="#e6c9a6" stroke-width="2"/><path d="M60 120h80v10h-80z" fill="#4c321d"/><path d="M78 96h44v20h-44z" fill="#4c321d"/>${IMG('mono_d.png',90,62,20)}</svg>`},
+ {id:'stones',name:'Soapstone Whiskey Stones, Set of 9',price:24,desc:'Chill a pour without watering it down. Comes in a branded canvas pouch.',art:`<svg viewBox="0 0 200 150"><path d="M30 120c0-30 10-70 50-70s50 40 50 70z" fill="#d9cfc2"/><path d="M30 120c0-30 10-70 50-70c-20 10-26 40-26 70z" fill="#cbbfae"/><path d="M60 54q20-14 40 0" fill="none" stroke="#a97c50" stroke-width="3"/>${IMG('bottle_l.png',68,72,24)}${[[132,112],[156,110],[144,92],[168,92],[124,90],[180,114]].map(([x,y],i)=>`<rect x="${x-10}" y="${y-10}" width="20" height="20" rx="3" fill="${i%2?'#6f706f':'#5b5c5b'}"/><path d="M${x-10} ${y-10}h20l-4 4h-12z" fill="#8a8b8a"/>`).join('')}</svg>`},
+ {id:'coasters',name:'Leather Coasters, Set of 4',price:22,desc:'Thick veg-tan leather, debossed with the Cask & Iron bottle mark.',art:`<svg viewBox="0 0 200 150"><circle cx="78" cy="88" r="46" fill="#6b4426"/><circle cx="122" cy="70" r="46" fill="#7d5130"/><circle cx="122" cy="70" r="40" fill="none" stroke="#a97c50" stroke-dasharray="3 3"/>${IMG('bottle_l.png',108,44,28)}</svg>`},
+ {id:'journal',name:'Printed Tasting Journal',price:18,desc:'Fifty pages of the Cask & Iron tasting sheet, linen cover, lay-flat binding.',art:`<svg viewBox="0 0 200 150"><rect x="50" y="18" width="104" height="122" rx="4" fill="#2c2c2d"/><rect x="46" y="14" width="104" height="122" rx="4" fill="#404041"/><rect x="46" y="14" width="10" height="122" fill="#353536"/>${IMG('word_d.png',64,50,76)}<path d="M64 98h76" stroke="#a97c50" stroke-width="2"/></svg>`}
+];
+let cart=[];try{cart=JSON.parse(localStorage.getItem('ci.cart')||'[]').filter(i=>PRODUCTS.some(p=>p.id===i.id))}catch(_){}
+const saveCart=()=>{try{localStorage.setItem('ci.cart',JSON.stringify(cart))}catch(_){};drawCart()};
+const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
+function shop(){
+ return `<section class="mhead"><h1>The Shop</h1><p class="mlede">Glassware, flasks and gear that carry the Cask &amp; Iron mark.</p></section>
+ <section class="band"><div class="wrap"><div class="shopgrid">${PRODUCTS.map(p=>`<article class="prod"><div class="art">${p.art}</div><div class="body">
+  <h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div><p>${esc(p.desc)}</p>
+  <div class="buy">${p.sizes?`<div class="selrow"><select id="size-${p.id}" aria-label="Size for ${esc(p.name)}">${p.sizes.map(s=>`<option${s==='L'?' selected':''}>${s}</option>`).join('')}</select><input type="number" class="pqty" id="qty-${p.id}" min="1" max="99" step="1" value="1" inputmode="numeric" aria-label="Quantity for ${esc(p.name)}"></div>`:''}
+  <button class="btn" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">Add</button></div></div></article>`).join('')}</div>
+  <p class="note-line">Products and prices are placeholders to show the layout. Swap in your real catalogue before launch.</p></div></section>`;
+}
+function drawCart(){
+ const count=cart.reduce((a,i)=>a+i.qty,0);$('cartCount').textContent=count||'';$('burgerCount').textContent=count||'';
+ const list=$('cartList');
+ list.innerHTML=cart.length?cart.map((i,ix)=>{const p=PRODUCTS.find(p=>p.id===i.id);return `<li><div><b>${esc(p.name)}</b>${i.size?`<div class="small muted">Size ${esc(i.size)}</div>`:''}</div><div>${money(p.price*i.qty)}</div>
+  <div class="qty"><button data-q="${ix}" data-d="-1" aria-label="One fewer">−</button><span aria-live="polite">${i.qty}</span><button data-q="${ix}" data-d="1" aria-label="One more">+</button><button class="rm" data-rm="${ix}">Remove</button></div></li>`}).join('')
+  :'<li><span class="muted">Your cart is empty.</span></li>';
+ $('cartSum').textContent=money(cart.reduce((a,i)=>a+PRODUCTS.find(p=>p.id===i.id).price*i.qty,0));
+ $('checkout').disabled=!cart.length;
+}
+const openCart=o=>{$('cartwrap').classList.toggle('open',o);$('cartwrap').setAttribute('aria-hidden',!o);if(o)$('cartClose').focus();else $('checkoutNote').classList.add('hide')};
+
+/* ---------- share ---------- */
+function shareText(e){
+ const L=[];L.push(e.name||'Untitled Bottle');
+ const meta=[e.distillery,e.age,e.abv?e.abv+'%':''].filter(Boolean).join(' · ');if(meta)L.push(meta);
+ if(e.rating!=='')L.push('Overall: '+e.rating+' / 100');
+ if(e.date)L.push('Tasted '+fmtDate(e.date));
+ const ap=[e.color!=null?colorName(e.color):'',e.visc!=null?near(VISC,e.visc):''].filter(Boolean).join(', ');
+ L.push('');
+ NOTES.forEach(([k,t])=>{const v=String(e.notes[k]||'').trim();if(v)L.push(t+': '+v)});
+ if(ap)L.push('Appearance profile: '+ap);
+ const fin=[e.finish!=null?near(FINISH,e.finish)+' finish':'',e.mouth!=null?near(MOUTH,e.mouth).toLowerCase()+' mouthfeel':''].filter(Boolean).join(', ');if(fin)L.push('Finish & mouthfeel: '+fin);
+ const fl=FAM.map(([k,t,items])=>{const f=e.fl[k]||{};const v=[f.n!=null?near(items,f.n):'',f.t!=null?near(items,f.t):''].filter(Boolean);return v.length?t+' ('+[...new Set(v)].join(', ')+')':''}).filter(Boolean);
+ if(fl.length)L.push('Flavour profile: '+fl.join('; '));
+ L.push('','Logged in my Cask & Iron tasting journal.');
+ return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function curNote(){const h=location.hash;if(h==='#sample')return SAMPLE;if(h.startsWith('#note-'))return store.items.get(h.slice(6));return null}
+async function sharePhoto(e){const src=photoSrc(e);if(!src)return null;try{const b=await (await fetch(src)).blob();return new File([b],'cask-iron-'+(e.name||'tasting').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'.jpg',{type:b.type||'image/jpeg'})}catch(_){return null}}
+async function doShare(){const e=curNote();if(!e)return;const text=shareText(e),title=(e.name||'A tasting')+' · Cask & Iron';
+ if(navigator.share){try{const f=await sharePhoto(e);const d={title,text};if(f&&navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f];await navigator.share(d);return}catch(err){if(err&&err.name==='AbortError')return}}
+ const box=$('confirmBox');const mail='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text);
+ box.innerHTML=`<div class="sharebox" role="group" aria-label="Share this tasting"><h3>Share With a Friend</h3><p class="muted">Copy these notes into a text or message, or send them by email.</p><textarea id="shareTxt" readonly aria-label="Tasting notes to share">${esc(text)}</textarea><div class="row"><button class="btn" id="shareCopy" type="button">Copy Notes</button><a class="btn ghost" href="${esc(mail)}" target="_blank" rel="noopener">Email</a><button class="btn ghost" id="shareClose" type="button">Close</button><span class="msg" id="shareMsg" aria-live="polite"></span></div></div>`;
+ $('shareCopy').focus();
+}
+async function copyShare(){const ta=$('shareTxt');if(!ta)return;let ok=false;
+ try{await navigator.clipboard.writeText(ta.value);ok=true}catch(_){try{ta.focus();ta.select();ok=document.execCommand('copy')}catch(__){}}
+ $('shareMsg').textContent=ok?'Copied. Paste it anywhere.':'Select the text above and copy it.';if(!ok){ta.focus();ta.select()}}
+/* ---------- toast ---------- */
+let toastT,undoFn=null;
+function toast(msg,undo){$('toastMsg').textContent=msg;undoFn=undo||null;$('toastBtn').classList.toggle('hide',!undo);$('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('show'),undo?7000:3000)}
+
+/* ---------- my library: bottles the person owns, from a spreadsheet ---------- */
+const LIB_ON=false; // flip to true to show the My Library section again
+const lib={items:new Map(),ready:false,col:null,busy:''};
+const LIBKEY='ci.library.v1';
+let libQ='',libSort='name',libPending=null;
+const LIBF=[['name','Bottle'],['distillery','Distillery'],['type','Type'],['age','Age'],['abv','ABV'],['size','Size'],['qty','Bottles Owned'],['price','Price'],['value','Bottle Value'],['status','Status'],['purchased','Purchased'],['notes','Notes']];
+const cleanLib=o=>{const e={id:String(o&&o.id||'')};LIBF.forEach(([k])=>{e[k]=String(o&&o[k]!=null?o[k]:'').trim().slice(0,k==='notes'?600:160)});e.added=+(o&&o.added)||Date.now();return e};
+const libLoadLocal=()=>{try{JSON.parse(localStorage.getItem(LIBKEY)||'[]').forEach(o=>{const e=cleanLib(o);if(/^[a-z0-9]+$/i.test(e.id))lib.items.set(e.id,e)})}catch(_){}lib.ready=true};
+const libSaveLocal=()=>{try{localStorage.setItem(LIBKEY,JSON.stringify([...lib.items.values()]));return true}catch(_){return false}};
+function libSubscribe(db,uid){
+ lib.col=db.collection('data/users/'+uid+'/lists/library');
+ lib.col.onSnapshot(snap=>{if(store.mode==='local')return;const m=new Map();snap.docs.forEach(d=>{const e=cleanLib(d.data());e.id=d.id||e.id;if(/^[a-z0-9]+$/i.test(e.id))m.set(e.id,e)});lib.items=m;lib.ready=true;if(location.hash==='#library'&&!lib.busy)renderLib()},()=>{lib.col=null;if(!lib.ready){libLoadLocal();if(location.hash==='#library')renderLib()}});
+}
+async function pool(list,n,fn){let i=0;const run=async()=>{while(i<list.length){const j=i++;await fn(list[j],j)}};await Promise.all(Array.from({length:Math.min(n,list.length)},run))}
+async function libWrite(adds,removes,progress){
+ removes.forEach(id=>lib.items.delete(id));adds.forEach(e=>lib.items.set(e.id,e));
+ if(store.mode==='db'&&lib.col){let done=0;const tot=adds.length+removes.length;
+  await pool(removes,8,async id=>{await lib.col.doc(id).delete();progress&&progress(++done,tot)});
+  await pool(adds,8,async e=>{await lib.col.doc(e.id).set(JSON.parse(JSON.stringify(e)));progress&&progress(++done,tot)});
+ }else if(!libSaveLocal())throw new Error('full');
+}
+/* spreadsheet reading: CSV/TSV text, and .xlsx unpacked in the browser */
+function parseDelim(txt){
+ txt=txt.replace(/^\uFEFF/,'');const first=txt.split(/\r?\n/).find(l=>l.trim())||'';
+ const d=[',',';','\t'].map(c=>[c,(first.match(new RegExp(c==='\t'?'\t':c,'g'))||[]).length]).sort((a,b)=>b[1]-a[1])[0][0];
+ const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c;continue}
+  if(c==='"'&&f==='')q=true;else if(c===d){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+ if(f!==''||row.length){row.push(f);rows.push(row)}
+ return rows;
+}
+async function unzip(buf){
+ const v=new DataView(buf),u8=new Uint8Array(buf);let eo=-1;
+ for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65600);i--)if(v.getUint32(i,true)===0x06054b50){eo=i;break}
+ if(eo<0)throw new Error('notzip');
+ const n=v.getUint16(eo+10,true);let p=v.getUint32(eo+16,true);const out={};const td=new TextDecoder();
+ for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;
+  const meth=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+  const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);const raw=u8.subarray(ds,ds+cs);
+  out[name]=async()=>{if(meth===0)return td.decode(raw);if(meth!==8)throw new Error('method');const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()};
+ }
+ return out;
+}
+async function parseXlsx(buf){
+ const z=await unzip(buf);const X=s=>new DOMParser().parseFromString(s,'application/xml');
+ let path='xl/worksheets/sheet1.xml';
+ try{const wb=X(await z['xl/workbook.xml']());const sh=wb.getElementsByTagName('sheet')[0];const rid=sh&&(sh.getAttribute('r:id')||[...sh.attributes].find(a=>/(^|:)id$/.test(a.name)&&a.name!=='sheetId')?.value);
+  if(rid&&z['xl/_rels/workbook.xml.rels']){const rel=[...X(await z['xl/_rels/workbook.xml.rels']()).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
+   if(rel){let t=rel.getAttribute('Target').replace(/^\//,'');if(!t.startsWith('xl/'))t='xl/'+t;if(z[t])path=t}}}catch(_){}
+ if(!z[path]){path=Object.keys(z).filter(k=>/^xl\/worksheets\/[^/]+\.xml$/.test(k)).sort()[0];if(!path)throw new Error('nosheet')}
+ let ss=[];if(z['xl/sharedStrings.xml']){ss=[...X(await z['xl/sharedStrings.xml']()).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join(''))}
+ const dateStyles=new Set();
+ try{if(z['xl/styles.xml']){const st=X(await z['xl/styles.xml']());const custom={};[...st.getElementsByTagName('numFmt')].forEach(f=>custom[f.getAttribute('numFmtId')]=f.getAttribute('formatCode')||'');
+  const xfs=st.getElementsByTagName('cellXfs')[0];if(xfs)[...xfs.getElementsByTagName('xf')].forEach((xf,i)=>{const id=+xf.getAttribute('numFmtId');if((id>=14&&id<=22)||(custom[id]&&/[dy]/i.test(custom[id].replace(/\[[^\]]*\]|"[^"]*"/g,''))))dateStyles.add(i)})}}catch(_){}
+ const doc=X(await z[path]());const rows=[];
+ [...doc.getElementsByTagName('row')].forEach(r=>{const ri=(+r.getAttribute('r')||rows.length+1)-1;const row=rows[ri]=[];let ci=0;
+  [...r.getElementsByTagName('c')].forEach(c=>{const ref=c.getAttribute('r');if(ref){const L=ref.match(/^[A-Z]+/)[0];ci=[...L].reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1}
+   const t=c.getAttribute('t'),vEl=c.getElementsByTagName('v')[0];let val='';
+   if(t==='s')val=ss[+(vEl&&vEl.textContent)]??'';else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(t==='b')val=vEl&&vEl.textContent==='1'?'Yes':'No';
+   else{val=vEl?vEl.textContent:'';const s=+c.getAttribute('s');if(t!=='str'&&val!==''&&dateStyles.has(s)&&isFinite(+val)&&+val>59){const d=new Date(Math.round((+val-25569)*864e5));val=d.toISOString().slice(0,10)}
+    else if(t!=='str'&&/^-?\d+\.\d{6,}$/.test(val))val=String(+(+val).toFixed(4))}
+   row[ci]=val;ci++})});
+ for(let i=0;i<rows.length;i++)rows[i]=rows[i]||[];for(const r of rows)for(let i=0;i<r.length;i++)if(r[i]==null)r[i]='';
+ return rows;
+}
+const LIBSYN={name:/^(bottle|bottle name|name|whiske?y|bourbon|product|label|expression|title|spirit|item)$/,distillery:/^(distillery|distiller|producer|brand|maker|bottler|company)$/,type:/^(type|style|category|kind|class)$/,age:/^(age|age statement|years?|yrs?)$/,abv:/^(abv|abv ?%|alcohol|alc|% ?abv|strength)$/,proof:/^(proof)$/,size:/^(size|volume|ml|bottle size|format)$/,qty:/^(qty|quantity|count|bottles|#|# ?bottles|# of bottles|number|number of bottles|no of bottles|on hand|owned|bottles owned|bottle count|how many|inventory|in stock|stock|units)$/,price:/^(price|cost|paid|price paid|msrp|retail|retail price|purchase price|cost paid)$/,value:/^(value|bottle value|values?|est value|estimated value|market value|current value|secondary value|secondary|secondary price|resale|resale value|worth|appraised value|appraisal)$/,status:/^(status|opened|open|sealed|state|condition)$/,purchased:/^(purchased|purchase date|bought|date|date purchased|acquired)$/,notes:/^(notes?|comments?|description|remarks)$/};
+const hnorm=h=>String(h||'').toLowerCase().replace(/[^a-z0-9#%]+/g,' ').replace(/\s+/g,' ').trim();
+const LIBLOOSE=[['value',/value|worth|secondary|resale|apprais|market|mkt/],['qty',/qty|quant|count|owned|own|have|on hand|inventory|stock|#|number|bottles$/],['price',/price|cost|paid|msrp|retail/],['abv',/abv|alcohol/],['proof',/proof/],['distillery',/distill|producer|brand|maker/],['age',/^age|years?$/],['size',/size|volume|ml$/],['status',/status|open|sealed/],['purchased',/purchas|bought|acquired/],['notes',/note|comment/],['type',/type|style|category/],['name',/bottle|name|whisk|bourbon|product|label|expression|spirit|rye/]];
+const LIBMAPF=[['name','Bottle Name'],['distillery','Distillery'],['qty','Bottles Owned'],['value','Bottle Value'],['price','Price Paid'],['type','Type'],['age','Age'],['abv','ABV'],['proof','Proof'],['size','Size'],['status','Status'],['purchased','Purchased'],['notes','Notes']];
+function guessMap(head){const map={};
+ head.forEach((h,i)=>{const k=hnorm(h);if(!k)return;for(const [f,re] of Object.entries(LIBSYN))if(map[f]==null&&re.test(k)){map[f]=i;return}});
+ head.forEach((h,i)=>{const k=hnorm(h);if(!k||Object.values(map).includes(i))return;for(const [f,re] of LIBLOOSE)if(map[f]==null&&re.test(k)){map[f]=i;return}});
+ return map}
+function mapRows(rows,forced){
+ rows=rows.filter(r=>r.some(c=>String(c).trim()));if(!rows.length)return {items:[],map:{},head:[],cols:0};
+ let hi=0,best=-1;rows.slice(0,8).forEach((r,i)=>{const sc=r.filter(c=>{const k=hnorm(c);return k&&(Object.values(LIBSYN).some(re=>re.test(k))||LIBLOOSE.some(([,re])=>re.test(k))&&k.length<30&&!/\d{3,}/.test(k))}).length;if(sc>best){best=sc;hi=i}});
+ const hasHead=best>0,cols=Math.max(...rows.slice(0,50).map(r=>r.length));
+ const head=hasHead?rows[hi].map(c=>String(c).trim()):[];
+ let map=forced||guessMap(head);
+ if(map.name==null&&!forced){const used=new Set(Object.values(map));let i=0;while(used.has(i))i++;map.name=i}
+ const body=hasHead?rows.slice(hi+1):rows;const now=Date.now();
+ const items=body.map((r,ix)=>{const g=f=>map[f]!=null?String(r[map[f]]??'').trim():'';const o={id:newId()+ix.toString(36),added:now+ix};
+  LIBF.forEach(([k])=>o[k]=g(k));
+  if(!o.abv&&g('proof')){const p=parseFloat(g('proof'));if(isFinite(p))o.abv=String(+(p/2).toFixed(1))}
+  o.abv=o.abv.replace(/\s*%$/,'');if(/^0?\.\d+$/.test(o.abv))o.abv=String(+(o.abv*100).toFixed(1));
+  if(/^\d+(\.\d+)?$/.test(o.age))o.age=o.age+(+o.age===1?' year':' years');
+  ['price','value'].forEach(k=>{const v=String(o[k]).replace(/[$,\s]/g,'');if(/^\d+(\.\d+)?$/.test(v))o[k]='$'+(+v).toFixed(2).replace(/\.00$/,'')});
+  return cleanLib(o)}).filter(o=>o.name&&!/^(total|totals|sum|grand total)$/i.test(o.name));
+ const sample=i=>{for(const r of body){const v=String(r[i]??'').trim();if(v)return v}return ''};
+ return {items:items.slice(0,2000),map,head,hasHead,cols,sample:Array.from({length:cols},(_,i)=>sample(i)),more:items.length>2000,rows};
+}
+async function readSheet(file){
+ const n=(file.name||'').toLowerCase();
+ if(/\.(xlsx|xlsm)$/.test(n))return parseXlsx(await file.arrayBuffer());
+ if(/\.(xls|numbers|ods)$/.test(n))throw new Error('format');
+ const buf=await file.arrayBuffer();if(new Uint8Array(buf.slice(0,2)).join()==='80,75')return parseXlsx(buf);
+ return parseDelim(new TextDecoder().decode(buf));
+}
+const normName=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+function tastedOf(b){const n=normName(b.name);if(!n)return null;let hit=null;
+ for(const e of store.items.values()){const m=normName(e.name);if(!m)continue;if(m===n||(n.length>5&&m.length>5&&(m.includes(n)||n.includes(m)))){if(!hit||(e.date||'')>(hit.date||''))hit=e}}return hit}
+const libKey=b=>normName(b.name)+'|'+normName(b.distillery);
+async function onLibFile(file){if(!file)return;const box=$('libImport');if(!box)return;
+ box.innerHTML='<p class="muted">Reading your spreadsheet…</p>';
+ try{showLibPreview(await readSheet(file),file.name)}catch(err){const m=err&&err.message==='format'?'That file type can’t be read here. Save it as .xlsx or .csv and upload it again.':'Couldn’t read that file. Save it as .xlsx or .csv and try again.';
+  box.innerHTML=`<div class="libpanel"><h3>Couldn't Read That File</h3><p>${m}</p><div class="row"><button class="btn ghost" id="libCancel" type="button">Close</button></div></div>`}
+}
+const colName=i=>{let s='',n=i+1;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return 'Column '+s};
+function showLibPreview(rows,src,forced){const box=$('libImport');if(!box)return;
+ const r=mapRows(rows,forced);r.src=src;
+ if(!r.cols){box.innerHTML=`<div class="libpanel"><h3>No Bottles Found</h3><p>That sheet looks empty.</p><div class="row"><button class="btn ghost" id="libCancel" type="button">Close</button></div></div>`;return}
+ libPending=r;const have=new Set([...lib.items.values()].map(libKey));const upd=r.items.filter(b=>have.has(libKey(b))).length;
+ const inv={};Object.entries(r.map).forEach(([f,i])=>inv[i]=f);
+ const opts=i=>`<option value="">Skip</option>`+LIBMAPF.map(([f,t])=>`<option value="${f}"${inv[i]===f?' selected':''}>${t}</option>`).join('');
+ const mapRowsHtml=Array.from({length:r.cols},(_,i)=>{const h=r.hasHead?r.head[i]:'';const smp=r.sample[i];if(!h&&!smp)return '';
+  return `<tr><td><b>${esc(h||colName(i))}</b>${smp?`<span class="muted">e.g. ${esc(smp.slice(0,40))}</span>`:''}</td><td><select class="mapsel" data-col="${i}" aria-label="Use ${esc(h||colName(i))} as">${opts(i)}</select></td></tr>`}).join('');
+ const missing=['qty','value'].filter(f=>r.map[f]==null).map(f=>f==='qty'?'Bottles Owned':'Bottle Value');
+ box.innerHTML=`<div class="libpanel"><h3>Found ${r.items.length} Bottle${r.items.length===1?'':'s'}</h3>
+  <p>In <b>${esc(src)}</b>.${r.more?' Only the first 2,000 rows were read.':''} Check how each column is used and change any that are wrong.${missing.length?` <b>${missing.join(' and ')}</b> ${missing.length>1?"weren't":"wasn't"} found automatically, so pick ${missing.length>1?'those columns':'that column'} below.`:''}</p>
+  <table class="maptbl"><thead><tr><th>Your Column</th><th>Use As</th></tr></thead><tbody>${mapRowsHtml}</tbody></table>
+  <div class="libprev">${r.items.slice(0,4).map(b=>`<span>${esc(b.name)}${b.qty?' · '+esc(b.qty)+' owned':''}${b.value?' · '+esc(b.value):''}</span>`).join('')}${r.items.length>4?`<span class="muted">and ${r.items.length-4} more</span>`:''}</div>
+  ${r.items.length?'':'<p><b>Choose which column holds the bottle name.</b></p>'}
+  ${lib.items.size&&upd?`<p class="small">${upd} of these are already in your library and will be updated with the sheet's details.</p>`:''}
+  <div class="row">${r.items.length?`<button class="btn" id="libAdd" type="button">${lib.items.size?'Add and Update':'Add to My Library'}</button>${lib.items.size?'<button class="btn ghost" id="libReplace" type="button">Replace My Library</button>':''}`:''}<button class="btn ghost" id="libCancel" type="button">Cancel</button><span class="msg" id="libMsg" aria-live="polite"></span></div></div>`;
+}
+function remapLib(){const r=libPending;if(!r)return;const m={};document.querySelectorAll('.mapsel').forEach(s=>{if(s.value&&m[s.value]==null)m[s.value]=+s.dataset.col});showLibPreview(r.rows,r.src,m)}
+async function commitLib(replace){const r=libPending;if(!r||lib.busy)return;
+ const byKey=new Map([...lib.items.values()].map(b=>[libKey(b),b]));const seen=new Set();
+ const adds=replace?r.items:r.items.filter(b=>{const k=libKey(b);if(seen.has(k))return false;seen.add(k);return true}).map(b=>{const old=byKey.get(libKey(b));if(!old)return b;const m=Object.assign({},old);LIBF.forEach(([k])=>{if(b[k])m[k]=b[k]});return m});
+ const removes=replace?[...lib.items.keys()]:[];
+ lib.busy='saving';const msg=$('libMsg');document.querySelectorAll('.libpanel .btn').forEach(b=>b.disabled=true);
+ try{await libWrite(adds,removes,(d,t)=>{if(msg)msg.textContent=`Saving ${d} of ${t}…`});lib.busy='';libPending=null;renderLib();toast(replace?`Library replaced with ${adds.length} bottle${adds.length===1?'':'s'}`:`${adds.length} bottle${adds.length===1?'':'s'} added or updated`)}
+ catch(_){lib.busy='';renderLib();toast('Couldn’t save all of those just now. Try the upload again.')}
+}
+const moneyN=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isFinite(n)?n:0};
+const libWorth=all=>all.reduce((a,b)=>a+moneyN(b.value)*ownedN(b),0);
+const fmtMoney=n=>'$'+Math.round(n).toLocaleString('en-US');
+const ownedN=b=>{const n=parseInt(String(b.qty).replace(/[^0-9]/g,''));return isFinite(n)&&String(b.qty).trim()!==''?n:1};
+let libCols={status:false,price:false,value:false};
+function libRow(b){const t=tastedOf(b);
+ const meta=[b.type,b.age,b.abv?b.abv+'%':'',b.size].filter(Boolean).map(esc).join(' · ');
+ return `<li class="lrow"><div class="lmain"><h3>${esc(b.name)}</h3><div class="lmeta">${b.distillery?esc(b.distillery):''}${b.distillery&&meta?' · ':''}${meta}</div>${b.notes?`<div class="lnote">${esc(b.notes)}</div>`:''}</div>
+  ${libCols.status?`<div class="lc lst" data-h="Status">${b.status?`<span class="ltag">${esc(b.status)}</span>`:'<span class="muted">–</span>'}</div>`:''}${libCols.price?`<div class="lc lpr" data-h="Price">${b.price?`<span class="lprice">${esc(b.price)}</span>`:'<span class="muted">–</span>'}</div>`:''}${libCols.value?`<div class="lc lpr" data-h="Bottle Value">${b.value?`<span class="lprice">${esc(b.value)}</span>`:'<span class="muted">–</span>'}</div>`:''}
+  <div class="lc lqc" data-h="Bottles Owned"><span class="qty" role="group" aria-label="Bottles owned"><button type="button" class="qb" data-qb="${b.id}" data-d="-1" aria-label="One fewer bottle"${ownedN(b)<=0?' disabled':''}>−</button><span class="qn"><b>${ownedN(b)}</b></span><button type="button" class="qb" data-qb="${b.id}" data-d="1" aria-label="One more bottle">+</button></span></div>
+  <div class="lact">${t?`<a class="btn ghost" href="#note-${t.id}">Tasted${t.rating!==''?' · '+esc(t.rating):''}</a>`:`<button class="btn" type="button" data-logb="${b.id}">Log a Tasting</button>`}<button class="xbtn sm" type="button" data-rmb="${b.id}" aria-label="Remove ${esc(b.name)} from library" title="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button></div></li>`}
+function libList(){const all=[...lib.items.values()];
+ const list=all.filter(b=>{if(!libQ)return true;const s=normName(LIBF.map(([k])=>b[k]).join(' '));return normName(libQ).split(' ').every(w=>s.includes(w))});
+ const num=v=>parseFloat(String(v).replace(/[^0-9.]/g,''))||0;
+ list.sort(libSort==='distillery'?(a,b)=>(a.distillery||'~').localeCompare(b.distillery||'~')||a.name.localeCompare(b.name):libSort==='abv'?(a,b)=>num(b.abv)-num(a.abv):libSort==='recent'?(a,b)=>b.added-a.added:libSort==='untasted'?(a,b)=>(!!tastedOf(a)-!!tastedOf(b))||a.name.localeCompare(b.name):(a,b)=>a.name.localeCompare(b.name));
+ const vals=[...lib.items.values()];libCols={status:vals.some(b=>b.status),price:vals.some(b=>b.price),value:vals.some(b=>b.value)};
+ const cols=['minmax(0,1fr)',libCols.status?'110px':'',libCols.price?'96px':'',libCols.value?'110px':'','128px','176px'].filter(Boolean).join(' ');
+ return list.length?`<div class="ltable" style="--lcols:${cols}"><div class="lhead" aria-hidden="true"><span>Bottle Name</span>${libCols.status?'<span>Status</span>':''}${libCols.price?'<span>Price</span>':''}${libCols.value?'<span>Bottle Value</span>':''}<span class="c">Bottles Owned</span><span></span></div><ul class="llist">${list.map(libRow).join('')}</ul></div>`:'<p class="muted">Nothing in your library matches that search.</p>'}
+function library(){
+ if(!lib.ready)return '<div class="band"><div class="wrap"><p class="muted">Opening your library…</p></div></div>';
+ const all=[...lib.items.values()],n=all.length;
+ const tasted=all.filter(tastedOf).length,dist=new Set(all.map(b=>normName(b.distillery)).filter(Boolean)).size;
+ const bottles=all.reduce((a,b)=>a+ownedN(b),0);const worth=libWorth(all);
+ const local=store.mode==='local'?`<p class="note-line">Your library is saved in this browser only, because your Claude account couldn't be reached from this view.</p>`:'';
+ let html=`<section class="band hero"><div class="wrap one"><div><h1>My Library</h1>
+  <p>Every bottle on your shelf in one place. Upload a spreadsheet of the whiskeys you own, then log a tasting for any of them in one tap.</p>
+  ${n?`<div class="stats"><div class="stat"><b>${bottles}</b><span>${bottles===1?'bottle':'bottles'} owned</span></div><div class="stat"><b>${dist}</b><span>${dist===1?'distillery':'distilleries'}</span></div><div class="stat"><b>${tasted}</b><span>tasted so far</span></div>${worth?`<div class="stat"><b id="libWorth">${fmtMoney(worth)}</b><span>collection value</span></div>`:''}</div>`:''}
+  <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><label class="btn upl" for="libIn">Upload Spreadsheet<input type="file" id="libIn" accept=".xlsx,.xlsm,.csv,.tsv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><button class="btn ghost" id="gsOpen" type="button"><svg class="shi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM8 11h8M8 15h8M12 11v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Import From Google Sheets</button>${n?'<button class="btn ghost" id="libClear" type="button">Clear Library</button>':''}</div>
+  <p class="note-line">Excel (.xlsx), CSV or a Google Sheet. Put one bottle per row with a header row, using columns such as Bottle, Distillery, Bottles Owned, Bottle Value, Type, Age, ABV or Proof, Size, Price Paid and Notes. If there's no Bottles Owned column, each row counts as one. Only the bottle name is needed.</p>${local}
+  <div id="libImport"></div></div></div></section>`;
+ if(!n){html+=`<section class="band"><div class="wrap"><div class="empty"><img src="bottle_l.png" alt=""><div><h2>Your Shelf Is Empty</h2><p>Export your collection from Excel, Google Sheets or Numbers as .xlsx or .csv and upload it above. Each row becomes a bottle you can log a tasting for.</p></div></div></div></section>`;return html}
+ html+=`<section class="band"><div class="wrap"><h2 style="margin-bottom:16px">Bottles</h2>
+  <div class="tools"><input type="search" id="lq" placeholder="Search bottle, distillery or type" aria-label="Search library" value="${esc(libQ)}">
+  <select id="lsort" aria-label="Sort library"><option value="name">Name A–Z</option><option value="distillery">Distillery</option><option value="untasted">Not tasted first</option><option value="abv">Strongest</option><option value="recent">Recently added</option></select></div>
+  <div id="libList">${libList()}</div></div></section>`;
+ return html;
+}
+function updLibStats(){const w=$('libWorth');if(w)w.textContent=fmtMoney(libWorth([...lib.items.values()]));const st=document.querySelector('.hero .stats .stat b');if(st){const t=[...lib.items.values()].reduce((a,b)=>a+ownedN(b),0);st.textContent=t;st.nextElementSibling.textContent=t===1?'bottle owned':'bottles owned'}}
+function renderLib(){if(!LIB_ON||location.hash!=='#library')return;const imp=$('libImport'),keep=imp&&imp.innerHTML&&(libPending||imp.querySelector('#gsUrl'))?imp.innerHTML:'';
+ const ae=document.activeElement,gv=$('gsUrl')?$('gsUrl').value:null,sel=ae&&ae.id?'#'+ae.id:ae&&ae.dataset&&ae.dataset.qb?`[data-qb="${ae.dataset.qb}"][data-d="${ae.dataset.d}"]`:'';const pos=ae&&ae.selectionStart;
+ render();if(keep&&$('libImport')){$('libImport').innerHTML=keep;if(gv!=null&&$('gsUrl'))$('gsUrl').value=gv}
+ const f=sel&&document.querySelector(sel);if(f){f.focus();if(pos!=null&&f.setSelectionRange)try{f.setSelectionRange(pos,pos)}catch(_){}}}
+function logFromLib(id){const b=lib.items.get(id);if(!b)return;draft=blank();draft._for='new';
+ draft.name=b.name;draft.distillery=b.distillery;draft.age=b.age;const a=parseFloat(b.abv);if(isFinite(a))draft.abv=String(a);dirty=true;location.hash='new'}
+/* ---------- my library: import from Google Sheets through the viewer's connector ---------- */
+const GS='Google Sheets',GSKEY='ci.libsheet';
+const gsId=u=>{u=String(u||'').trim();const m=u.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]{20,})/)||u.match(/^([a-zA-Z0-9-_]{30,})$/);return m?m[1]:''};
+function gsPanel(){const saved=(()=>{try{return localStorage.getItem(GSKEY)||''}catch(_){return ''}})();
+ $('libImport').innerHTML=`<div class="libpanel"><h3>Import From Google Sheets</h3><p>Paste the link to your sheet. Cask & Iron reads it through your Google Sheets connector, using the first tab and its header row.</p>
+  <div class="gsrow"><input type="url" id="gsUrl" placeholder="https://docs.google.com/spreadsheets/d/…" aria-label="Google Sheet link" value="${esc(saved)}"><button class="btn" id="gsGo" type="button">Import Sheet</button></div>
+  <div class="row"><button class="btn ghost" id="libCancel" type="button">Cancel</button><span class="msg" id="gsMsg" aria-live="polite"></span></div>
+  <p class="note-line">No connector? In Google Sheets choose File, Download, Microsoft Excel (.xlsx), then use Upload Spreadsheet.</p></div>`;
+ $('gsUrl').focus();
+}
+function findGrid(v,d=0){if(d>6||v==null)return null;
+ if(Array.isArray(v)&&v.length&&v.every(r=>Array.isArray(r)))return v;
+ if(typeof v==='string'){const s=v.trim();if(/^[\[{]/.test(s)){try{return findGrid(JSON.parse(s),d+1)}catch(_){}}
+  const lines=s.split(/\r?\n/).filter(l=>l.trim());if(lines.length>1&&lines.filter(l=>/^\s*\|/.test(l)).length>=2)return lines.filter(l=>/^\s*\|/.test(l)&&!/^\s*\|[\s:|-]+\|\s*$/.test(l)).map(l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
+  if(lines.length>1&&/[,\t]/.test(lines[0]))return parseDelim(s);return null}
+ if(typeof v==='object'){if(Array.isArray(v.values))return findGrid(v.values,d+1)||null;
+  if(Array.isArray(v.valueRanges)&&v.valueRanges[0])return findGrid(v.valueRanges[0],d+1);
+  for(const k of Object.keys(v)){const g=findGrid(v[k],d+1);if(g)return g}}
+ if(Array.isArray(v)&&v.length&&v.every(o=>o&&typeof o==='object'&&!Array.isArray(o))){const keys=[...new Set(v.flatMap(o=>Object.keys(o)))];return [keys,...v.map(o=>keys.map(k=>o[k]??''))]}
+ return null}
+function gridOf(res){let g=findGrid(res&&res.structuredContent)||findGrid(res&&res.payload);
+ if(!g&&res&&Array.isArray(res.content))for(const b of res.content){if(b&&b.type==='text'){g=findGrid(b.text);if(g)break}}
+ return g&&g.map(r=>r.map(c=>c==null?'':String(c)))}
+function firstSheetTitle(v,d=0){if(!v||d>6)return '';if(typeof v==='string'){try{return firstSheetTitle(JSON.parse(v),d+1)}catch(_){return ''}}
+ if(Array.isArray(v.sheets)&&v.sheets[0]){const s=v.sheets[0];return String((s.properties&&s.properties.title)||s.title||s.name||'')}
+ if(typeof v==='object')for(const k of Object.keys(v)){const t=firstSheetTitle(v[k],d+1);if(t)return t}return ''}
+function argsFor(schema,id,url,range){const p=(schema&&schema.properties)||{};const out={};let hit=false;
+ for(const [k,s] of Object.entries(p)){const n=k.toLowerCase();
+  if(/spreadsheet.?id|file.?id|document.?id|^id$/.test(n)){out[k]=id;hit=true}
+  else if(/url|link/.test(n)){out[k]=url;hit=true}
+  else if(range&&/^ranges$/.test(n)){out[k]=[range]}
+  else if(range&&/range|a1/.test(n)){out[k]=range}}
+ if(!hit)out.spreadsheetId=id;if(range&&!Object.keys(out).some(k=>/range|a1/i.test(k))&&!schema)out.range=range;return out}
+function gsErr(e){const c=e&&e.code;
+ if(c==='server_not_connected'||c==='server_not_found'||c==='selection_required')return 'Google Sheets isn’t connected to your Claude account. Add it in claude.ai Settings, Connectors, then try again.';
+ if(c==='needs_reauth')return 'Your Google Sheets connection has expired. Reconnect it in claude.ai Settings, Connectors, then try again.';
+ if(c==='not_in_manifest'||c==='approval_required'||c==='consent_required')return 'Cask & Iron needs your OK to read Google Sheets. Choose Allow when Claude asks, then try again.';
+ if(c==='blocked_by_policy')return 'Reading Google Sheets isn’t available for this page on your account.';
+ if(c==='tool_error')return 'Google Sheets couldn’t open that sheet. Check the link and that your Google account can open it.';
+ if(c==='response_too_large')return 'That sheet is too large to read in one go. Download it as .xlsx and use Upload Spreadsheet instead.';
+ if(c==='server_unavailable'||c==='upstream_error')return 'Google Sheets didn’t answer just now. Try again in a moment.';
+ if(c==='held_export'&&e.message)return e.message;
+ return 'Couldn’t reach Google Sheets from this view. Open the app in claude.ai, or download the sheet as .xlsx and upload it.'}
+async function gsImport(){const url=$('gsUrl').value.trim(),msg=$('gsMsg'),go=$('gsGo');const id=gsId(url);
+ if(!id){msg.textContent='That doesn’t look like a Google Sheets link. It should contain /spreadsheets/d/.';$('gsUrl').focus();return}
+ try{localStorage.setItem(GSKEY,url)}catch(_){}
+ go.disabled=true;msg.textContent='Connecting to Google Sheets…';
+ try{
+  const mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;
+  if(!mcp)throw {code:'not_granted'};
+  const schema=async t=>{try{return (await mcp.describeTool(GS,t)).inputSchema}catch(_){return null}};
+  const call=async(t,range)=>{let s=await schema(t);try{return await mcp.callTool(GS,t,argsFor(s,id,url,range),{cache:false})}
+   catch(e){if(!s&&(e.code==='tool_error'||e.code==='bad_request')){s=await schema(t);if(s)return await mcp.callTool(GS,t,argsFor(s,id,url,range),{cache:false})}throw e}};
+  msg.textContent='Reading your sheet…';
+  let title='';try{title=firstSheetTitle((await call('get_spreadsheet')).payload)}catch(e){if(!['tool_error','bad_request'].includes(e&&e.code))throw e}
+  const range=(title?`'${title.replace(/'/g,"''")}'!`:'')+'A1:Z2000';
+  const res=await call('get_values',range);const rows=gridOf(res);
+  if(!rows||!rows.length){msg.textContent='That sheet looks empty, or its values couldn’t be read.';go.disabled=false;return}
+  showLibPreview(rows,title?`Google Sheet “${title}”`:'your Google Sheet');
+ }catch(e){go.disabled=false;msg.textContent=gsErr(e)}
+}
+/* ---------- router ---------- */
+function route(){
+ const h=location.hash.slice(1);
+ let m;
+ if(h==='new'){if(!draft||store.items.has(draft.id)||draft._for!=='new'){draft=blank();draft._for='new';dirty=false}return ['new',editPage()]}
+ if((m=h.match(/^edit-([a-z0-9]+)$/i))){
+  if(!store.ready)return ['journal','<div class="band"><div class="wrap"><p class="muted">Opening your journal…</p></div></div>'];
+  const e=store.items.get(m[1]);if(!e)return ['journal',missing()];
+  if(!draft||draft.id!==e.id||draft._for!=='edit'){draft=JSON.parse(JSON.stringify(e));draft._for='edit';dirty=false}
+  return ['',editPage()]}
+ if((m=h.match(/^note-([a-z0-9]+)$/i))){
+  if(!store.ready)return ['journal','<div class="band"><div class="wrap"><p class="muted">Opening your journal…</p></div></div>'];
+  const e=store.items.get(m[1]);return ['journal',e?notePage(e):missing()]}
+ if(h==='sample')return ['journal',notePage(SAMPLE,true)];
+ if(h==='shop')return ['shop',shop()];
+ if(h==='suggestions'){if(!store.ready)return ['suggestions','<div class="band"><div class="wrap"><p class="muted">Opening your journal…</p></div></div>'];return ['suggestions',suggPage()]}
+ if(h==='library'&&LIB_ON)return ['library',library()];
+ if(!store.ready)return ['journal','<div class="band"><div class="wrap"><p class="muted">Opening your journal…</p></div></div>'];
+ return ['journal',journal()];
+}
+const missing=()=>`<div class="band"><div class="wrap"><h2>That Tasting Isn't in Your Journal</h2><p>It may have been deleted.</p><a class="btn" href="#journal">Back to Journal</a></div></div>`;
+function fitNotes(el){const list=el?[el]:document.querySelectorAll('.notes textarea');list.forEach(t=>{t.style.height='auto';t.style.height=Math.max(104,Math.ceil(t.scrollHeight/26)*26)+'px'})}
+addEventListener('resize',()=>fitNotes());
+const LABBR={'Brown Sugar/Molasses':'Br. Sugar/Molasses','Butterscotch/Toffee':"B'scotch/Toffee",'Strawberry/Rhubarb':'Strawb./Rhubarb','Blackberry/Blueberry':'Blackb./Blueb.','Chocolate':'Choc.','Mahogany':'Mahog.','Cinnamon':'Cinna-\nmon','Peanut':'Pea-\nnut','Thin & Watery':'Thin &\nWatery','Thick & Oily':'Thick &\nOily','Silky & Creamy':'Silky &\nCreamy','Slightly Textured':'Slightly\nTextured','Rose Petals':'Rose\nPetals','Light Straw':'Light\nStraw','Dry Leaves':'Dry\nLeaves','Black Pepper':'Black\nPepper','Maple Syrup':'Maple\nSyrup'};
+const labHtml=l=>{l=LABBR[l.replace(/\/\s+/,'/')]||l;const i=l.indexOf('/');if(i<0)return esc(l);return esc(l.slice(0,i+1))+'<span class="s2">'+esc(l.slice(i+1).trim())+'</span>'};
+function fitLabels(){document.querySelectorAll('.labels').forEach(row=>{row.classList.remove('split');const lh=parseFloat(getComputedStyle(row).lineHeight)||16;const wrapped=[...row.children].some(sp=>sp.offsetParent&&sp.querySelector('.s2')&&sp.getBoundingClientRect().height>lh*1.5);row.classList.toggle('split',wrapped)})}
+let fitT=null;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitLabels,120)});
+addEventListener('input',()=>{clearTimeout(fitT);fitT=setTimeout(fitLabels,80)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());
+function render(){
+ const [nav,html]=route();
+ app.innerHTML=html;
+ const hh=location.hash.slice(1);document.body.classList.toggle('inedit',/^(new|edit-)/.test(hh));document.body.classList.toggle('sub',/^(note-|sample)/.test(hh));{const bb=$('backBtn');if(bb){const ed=/^edit-/.test(hh);bb.href=ed?'#note-'+hh.slice(5):'#journal';bb.setAttribute('aria-label',/^(new|edit-)/.test(hh)?(ed?'Close without saving':'Close and return to journal'):'Back to journal')}}
+ ['journal','library','new','suggestions','shop'].forEach(k=>{const el=$('nav-'+k);if(el)el.toggleAttribute('aria-current',false)});
+ if(nav)$('nav-'+nav).setAttribute('aria-current','page');
+ const s=$('sort');if(s)s.value=sort;const ls=$('lsort');if(ls)ls.value=libSort;
+ fitNotes();fitLabels();
+}
+let lastHash=location.hash;
+let dict=null,tts=null,dictKey=null,sayKey=null;
+const dictStart={};
+function endSession(k){if(!k)return;if(dictKey===k)setMic(null);cleanupVoice(k)}
+async function cleanupVoice(k){
+ const start=dictStart[k];delete dictStart[k];
+ if(start==null||!draft){if(draft)scheduleFill();return}
+ const forId=draft.id,cur=String(draft.notes[k]||'');
+ const spoken=cur.startsWith(start)?cur.slice(start.length).trim():'';
+ if(!smp||spoken.split(/\s+/).length<6){scheduleFill();return}
+ const say=t=>{const el=$('pt-'+k);if(el)el.textContent=t};
+ const label=(NOTES.find(x=>x[0]===k)||[,'tasting'])[1];
+ say('Tidying your voice note…');
+ try{
+  const {text}=await smp(`Clean up this dictated whiskey tasting note for the ${label} section. Remove filler words (um, uh, like, you know, I guess), false starts and repetition. Fix punctuation and capitalization, and make it a little more concise. Keep every tasting descriptor, comparison and opinion, keep the taster's own words where you can, and don't add anything they didn't say. Reply with only the cleaned note, no quotes or preamble.
+
+Dictated note:
+${spoken.slice(0,4000)}`,{modelTier:'quick',cache:false});
+  const cleaned=String(text||'').trim().replace(/^["“']+|["”']+$/g,'').trim();
+  if(!draft||draft.id!==forId)return;
+  if(!cleaned||cleaned.length>spoken.length*1.3||String(draft.notes[k]||'')!==cur){say('');return}
+  const next=(start&&!/\s$/.test(start)?start+' ':start)+cleaned;
+  draft.notes[k]=next;const ta=$('n-'+k);if(ta)ta.value=next;setDirty();
+  const el=$('pt-'+k);if(el){el.textContent='Tidied your voice note. ';const u=document.createElement('button');u.type='button';u.className='clr rs';u.textContent='Undo';
+   u.onclick=()=>{if(!draft||draft.id!==forId)return;draft.notes[k]=cur;const t=$('n-'+k);if(t)t.value=cur;setDirty();el.textContent='Restored what you said.';scheduleFill()};el.append(u)}
+ }catch(e){say('')}
+ finally{scheduleFill()}
+}
+function setMic(k){dictKey=k;document.querySelectorAll('.mic').forEach(b=>{const on=b.dataset.mic===k;b.setAttribute('aria-pressed',on)});if(!k)document.querySelectorAll('.pt').forEach(p=>p.textContent='')}
+function setSay(k){sayKey=k;document.querySelectorAll('.say').forEach(b=>{const on=b.dataset.say===k;b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Stop':'Listen'})}
+async function initVoice(){
+ const c=window.claude;if(!c||!c.use)return;
+ c.use('dictation').then(d=>{if(!d)return;dict=d;document.body.classList.add('has-dict');
+  d.onPartial(({text})=>{const el=dictKey&&$('pt-'+dictKey);if(el)el.textContent=text||''});
+  d.onFinal(({text})=>{if(!dictKey||!draft||!text)return;const k=dictKey,cur=draft.notes[k]||'';const v=(cur&&!/\s$/.test(cur)?cur+' ':cur)+text.trim();
+   draft.notes[k]=v;const ta=$('n-'+k);if(ta)ta.value=v;const el=$('pt-'+k);if(el)el.textContent='';setDirty()});
+  d.onState(({state})=>{if(state!=='listening')endSession(dictKey)});
+ }).catch(()=>{});
+ c.use('sample').then(async s=>{if(!s)return;smp=s;document.body.classList.add('has-smp');const l=await s.limits().catch(()=>null);if(l&&l.webSearch){webOk=true;document.body.classList.add('has-web')}if(!l||!l.images)return;ai=s;document.body.classList.add('has-ai')}).catch(()=>{});
+ c.use('tts').then(t=>{if(!t)return;tts=t;document.body.classList.add('has-tts');
+  t.onState(({state})=>{if(state!=='speaking'&&state!=='paused')setSay(null)});
+ }).catch(()=>{});
+}
+addEventListener('hashchange',()=>{
+ if(dictKey&&dict){dict.stop().catch(()=>{});setMic(null)}
+ if(sayKey&&tts){tts.stop();setSay(null)}
+ const leaving=/^#(new|edit-)/.test(lastHash);
+ lastHash=location.hash;
+ if(leaving&&!/^#(new|edit-)/.test(location.hash)){draft=null;dirty=false}
+ render();scrollTo(0,0);
+});
+
+/* ---------- events ---------- */
+const setDirty=()=>{dirty=true;fitNotes();window.claude?.hot?.snapshot?.(()=>({draft,hash:location.hash}))};
+app.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='lq'){libQ=t.value;const l=$('libList');if(l)l.innerHTML=libList();return}
+ if(t.id==='sgq'){sgQ=t.value;const pos=t.selectionStart;render();const nq=$('sgq');if(nq){nq.focus();nq.setSelectionRange(pos,pos)}return}
+ if(t.id==='q'){q=t.value;const g=$('grid');if(g){const pos=t.selectionStart;render();const nq=$('q');nq.focus();nq.setSelectionRange(pos,pos)}return}
+ if(!draft)return;
+ if(t.dataset.k&&t.type!=='range'){draft[t.dataset.k]=t.value;t.classList.remove('ai');setDirty()}
+ else if(t.dataset.note){fitNotes(t);draft.notes[t.dataset.note]=t.value;setDirty();clearTimeout(fillTimer);fillTimer=setTimeout(()=>fillFromNotes(false),2500)}
+ else if(t.dataset.fk){unAi('fam:'+t.dataset.fk+':'+t.dataset.w);const k=t.dataset.fk,items=FAM.find(x=>x[0]===k)[2];const f=draft.fl[k]=draft.fl[k]||{n:null,t:null};f[t.dataset.w]=+t.value;t.parentElement.classList.remove('unset');
+  const sc=t.closest('.scale');const tmp=document.createElement('div');tmp.innerHTML=famScale(k,FAM.find(x=>x[0]===k)[1],items,f,true);
+  sc.querySelector('.rd').replaceWith(tmp.querySelector('.rd'));sc.querySelector('.labels').replaceWith(tmp.querySelector('.labels'));setDirty()}
+ else if(t.type==='range'){unAi(t.dataset.k);draft[t.dataset.k]=+t.value;t.parentElement.classList.remove('unset');t.closest('.scale').querySelector('.clr').classList.remove('hide');setDirty()}
+});
+let uploading=false;
+async function shrink(file,max,q){
+ const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+ const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');
+ c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
+ return c}
+function redrawPhoto(){const box=document.querySelector('.pbox');if(!box)return;const tmp=document.createElement('div');tmp.innerHTML=sheetLeft(draft,true);box.replaceWith(tmp.querySelector('.pbox'))}
+let ai=null,aiBusy=false;
+const LABEL_PROMPT=`This photo was taken by someone logging a whiskey tasting. It should show a whiskey bottle or its label.
+Read ONLY what is printed and visible on the label. Do not guess from memory: if a field isn't visible, use null.
+Reply with only this JSON object:
+{"isBottle": true|false, "bx": number|null, "by": number|null, "name": string|null, "distillery": string|null, "age": string|null, "abv": number|null, "ncf": "Yes"|"No"|null}
+- name: the bottle's name as on the label, including the expression or age if it is part of the name (e.g. "Highland Park 12 Viking Honour").
+- distillery: the distillery or producer.
+- age: the age statement written like "12 years", or "No age statement" only if the label clearly has none.
+- abv: alcohol strength as a percent number (e.g. 46). If only proof is shown (US), give proof divided by 2.
+- ncf: "Yes" if the label says non-chill filtered (or "un-chill filtered"), "No" if it says chill filtered, else null.
+- isBottle: false if the photo doesn't show a whiskey bottle or label.
+- bx, by: where the centre of the main bottle sits in the photo, as percentages of the photo's width and height from the top-left corner (0-100). null if there is no bottle.`;
+let smp=null,webOk=false,lookBusy=false,lookedFor='';
+let fillBusy=false,fillTimer=null,lastNotes='';
+const unAi=k=>{if(draft&&Array.isArray(draft.aiSet))draft.aiSet=draft.aiSet.filter(x=>x!==k)};
+const LINES=[['visc','viscosity',VISC],['color','color',COLORS.map(c=>c[0])],['finish','finish',FINISH],['mouth','mouthfeel',MOUTH]];
+const notesText=()=>NOTES.map(([k,t])=>String(draft.notes[k]||'').trim()?t+': '+String(draft.notes[k]).trim():'').filter(Boolean).join('\n');
+function scheduleFill(){clearTimeout(fillTimer);fillTimer=setTimeout(()=>fillFromNotes(false),1200)}
+let pendingSort=null,undoSort=null,noSortFor='';
+const wordsOf=t=>String(t||'').toLowerCase().match(/[a-z0-9']+/g)||[];
+const bag=o=>NOTES.map(([k])=>wordsOf(o[k]).join(' ')).join(' ').split(' ').filter(Boolean).sort().join(' ');
+const typingNotes=()=>{const a=document.activeElement;return !!(a&&a.dataset&&a.dataset.note)};
+function sortNotes(sec){
+ if(!sec||typeof sec!=='object'||!draft||noSortFor===draft.id)return false;
+ const next={};NOTES.forEach(([k])=>{next[k]=typeof sec[k]==='string'?sec[k].trim():''});
+ const cur={};NOTES.forEach(([k])=>{cur[k]=String(draft.notes[k]||'').trim()});
+ if(NOTES.every(([k])=>next[k]===cur[k]))return false;
+ if(bag(next)!==bag(cur))return false; // only accept moves that keep every word
+ if(typingNotes()){pendingSort=next;return false}
+ applySort(next);return true;
+}
+function applySort(next){
+ undoSort={...draft.notes};
+ NOTES.forEach(([k])=>{draft.notes[k]=next[k];const ta=$('n-'+k);if(ta)ta.value=next[k]});
+ lastNotes=notesText();setDirty();
+}
+function showUndoMove(){
+ const m=$('fillMsg');if(!m||!undoSort)return;const u=document.createElement('button');u.type='button';u.className='clr rs';u.textContent='Undo Move';
+ u.onclick=()=>{if(!draft||!undoSort)return;NOTES.forEach(([k])=>{draft.notes[k]=undoSort[k]||'';const ta=$('n-'+k);if(ta)ta.value=draft.notes[k]});undoSort=null;noSortFor=draft.id;lastNotes=notesText();setDirty();m.textContent='Put your notes back where you wrote them. They won\'t be moved again for this tasting.'};
+ m.append(' ',u);
+}
+app.addEventListener('focusout',ev=>{if(!pendingSort||!ev.target.dataset||!ev.target.dataset.note)return;setTimeout(()=>{if(!pendingSort||typingNotes()||!draft)return;const nx=pendingSort;pendingSort=null;
+ const cur={};NOTES.forEach(([k])=>{cur[k]=String(draft.notes[k]||'').trim()});if(bag(nx)!==bag(cur))return;applySort(nx);const m=$('fillMsg');if(m){m.textContent='Moved some notes into the right section.';showUndoMove()}},0)});
+async function fillFromNotes(manual){
+ if(!smp||!draft||fillBusy)return;
+ const say=t=>{const m=$('fillMsg');if(m)m.textContent=t};
+ const notes=notesText();
+ if(!notes){if(manual)say('Write some appearance, nose, taste or finish notes first.');return}
+ if(!manual&&notes===lastNotes)return;
+ fillBusy=true;lastNotes=notes;const forId=draft.id;
+ say('Reading your notes…');
+ const fams=FAM.map(([k,t,items])=>`- ${k} (${t}): ${items.map(i=>i.replace('/ ','/')).join(' | ')}`).join('\n');
+ try{
+  const r=await smp.json(`A whiskey taster wrote these tasting notes:
+---
+${notes.slice(0,6000)}
+---
+Map the notes onto the tasting sheet below. Use ONLY what the notes say or clearly imply; leave everything else null. Never invent flavors.
+Scales (pick one label exactly as written, or null):
+- viscosity: ${VISC.join(' | ')}
+- color: ${COLORS.map(c=>c[0]).join(' | ')}
+- finish (length): ${FINISH.join(' | ')}
+- mouthfeel: ${MOUTH.join(' | ')}
+First, check every sentence is filed under the right section: Appearance = how it looks (color, clarity, legs); Nose = what it smells like; Taste = flavor and texture in the mouth; Finish = what lingers after swallowing and how long. If any sentence or phrase is in the wrong section, return "sections" with all four sections rewritten by MOVING text only: keep every word exactly as written, change nothing else, keep the original order within each section. If everything is already in the right place, return "sections": null.
+Use the correctly filed notes for everything below.
+Flavor families. For each family give the single most prominent label on the nose (from the Nose notes) and on the taste (from the Taste and Finish notes), or null:
+${fams}
+Reply with only this JSON:
+{"sections": {"appearance": string, "nose": string, "taste": string, "finish": string}|null, "viscosity": label|null, "color": label|null, "finish": label|null, "mouthfeel": label|null, "families": {"sweet": {"nose": label|null, "taste": label|null}, ...one entry per family key above}}`,{modelTier:'default'});
+  if(!draft||draft.id!==forId||!r||typeof r!=='object')return;
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z]/g,'');
+  const pos=(labels,v)=>{if(typeof v!=='string')return null;const i=labels.findIndex(l=>norm(l)===norm(v));return i<0?null:Math.round(i/(labels.length-1)*100)};
+  draft.aiSet=Array.isArray(draft.aiSet)?draft.aiSet:[];
+  let n=0;const touched=[];
+  LINES.forEach(([k,jk,labels])=>{const v=pos(labels,r[jk]);if(v==null)return;if(draft[k]!=null&&!draft.aiSet.includes(k))return;draft[k]=v;if(!draft.aiSet.includes(k))draft.aiSet.push(k);n++;touched.push(jk)});
+  const F=r.families&&typeof r.families==='object'?r.families:{};
+  FAM.forEach(([k,t,items])=>{const o=F[k];if(!o||typeof o!=='object')return;['n','t'].forEach(w=>{const v=pos(items,o[w==='n'?'nose':'taste']);if(v==null)return;const key='fam:'+k+':'+w;
+   const f=draft.fl[k]=draft.fl[k]||{n:null,t:null};if(f[w]!=null&&!draft.aiSet.includes(key))return;f[w]=v;if(!draft.aiSet.includes(key))draft.aiSet.push(key);n++;if(!touched.includes(t.toLowerCase()))touched.push(t.toLowerCase())})});
+  const moved=sortNotes(r.sections);
+  if(!n&&!moved){say('Nothing in your notes matched the sheet yet. Mention flavors, color or finish and the sliders will follow.');return}
+  setDirty();
+  const form=$('sheet');if(form&&form.lastElementChild){const tmp=document.createElement('div');tmp.innerHTML=sheetRight(draft,true);form.lastElementChild.replaceWith(tmp.firstElementChild)}
+  say([moved?'Moved some notes into the right section.':'',n?'Set '+n+' slider'+(n===1?'':'s')+' from your notes ('+touched.join(', ')+'). Drag any you disagree with.':''].filter(Boolean).join(' '));
+  if(moved)showUndoMove();
+ }catch(e){
+  const c=e&&e.code;
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){smp=null;document.body.classList.remove('has-smp')}
+  else if(c==='rate_limited')say('Claude is busy right now. It will try again when you next edit your notes.');
+  else say('Couldn\'t read your notes just now. It will try again when you next edit them.');
+  lastNotes='';
+ }finally{fillBusy=false;if(draft&&notesText()!==lastNotes&&lastNotes)scheduleFill()}
+}
+async function lookupDistillery(force){
+ if(!smp||!webOk||lookBusy||!draft)return;
+ const name=String(draft.name||'').trim();if(!name)return;
+ if(!force&&lookedFor===name)return;
+ lookBusy=true;lookedFor=name;const forId=draft.id;
+ const say=t=>{const m=$('dmsg');if(m)m.textContent=t};
+ say('Checking “'+name+'” against whisky databases…');
+ try{
+  const r=await smp.json(`Look up the whiskey sold as "${name.replace(/"/g,"'")}". Search the web and use whisky databases (such as Whiskybase, Distiller, or the brand's own site) where you can.
+Reply with only this JSON object:
+{"distillery": string|null, "age": string|null, "confidence": "high"|"medium"|"low", "sources": [{"title": string, "url": string}]}
+- distillery: the distillery that makes it (e.g. "Buffalo Trace Distillery"). For a blend or sourced whiskey with no single distillery, give the brand owner or bottler.
+- age: the bottle's age statement written like "12 years", "No age statement" if it carries none, or null if you can't tell.
+- confidence: how sure you are that this is the right bottle.
+- sources: up to 2 pages you used.
+If you can't identify the bottle, use null for both fields and "low" for confidence.`,{webSearch:true,modelTier:'default'});
+  if(!draft||draft.id!==forId)return;
+  const str=v=>typeof v==='string'?v.trim().slice(0,120):'';
+  const found={distillery:str(r&&r.distillery),age:str(r&&r.age)};
+  const src=(Array.isArray(r&&r.sources)?r.sources:[]).filter(x=>x&&typeof x.url==='string'&&/^https:\/\//.test(x.url)).slice(0,2);
+  const m=$('dmsg');if(!m)return;m.textContent='';
+  if((!found.distillery&&!found.age)||r.confidence==='low'){m.textContent='Couldn\'t confirm that bottle in whisky databases.';return}
+  const label={distillery:'distillery',age:'age'};const filled=[],same=[],diff=[];
+  const put=(k,v)=>{draft[k]=v;const el=$('f-'+k);if(el){el.value=v;el.classList.add('ai')}};
+  Object.entries(found).forEach(([k,v])=>{if(!v)return;const cur=String(draft[k]||'').trim();
+   if(!cur){put(k,v);filled.push(label[k]+' ('+v+')')}else if(cur.toLowerCase()===v.toLowerCase())same.push(label[k]);else diff.push([k,v])});
+  if(filled.length)setDirty();
+  const parts=[];
+  if(filled.length)parts.push('Filled in from whisky databases: '+filled.join(', ')+(r.confidence==='medium'?'. Likely match, worth checking.':'.'));
+  if(same.length)parts.push('Confirmed '+same.join(' and ')+'.');
+  m.append(parts.join(' '));
+  diff.forEach(([k,v])=>{m.append(' Databases list the '+label[k]+' as '+v+'. ');const u=document.createElement('button');u.type='button';u.className='clr rs';u.textContent='Use That';
+   u.onclick=()=>{if(!draft)return;put(k,v);setDirty();u.replaceWith('Updated.')};m.append(u)});
+  src.forEach(x=>{const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=String(x.title||'Source').slice(0,60);m.append(a)});
+ }catch(e){
+  const c=e&&e.code;
+  if(c==='rate_limited')say('Claude is busy right now, so the database check was skipped.');
+  else if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){webOk=false;say('')}
+  else say('Couldn\'t reach whisky databases just now.');
+ }finally{lookBusy=false}
+}
+async function readLabel(blob){
+ if(!ai||aiBusy||!draft)return;
+ aiBusy=true;const forId=draft.id;const say=t=>{const m=$('pmsg');if(m)m.textContent=t};
+ const btn=$('aiBtn');if(btn)btn.disabled=true;
+ say('Reading the label…');
+ try{
+  const r=await ai.json(LABEL_PROMPT,{images:blob,modelTier:'default'});
+  if(!draft||draft.id!==forId)return;
+  if(!r||typeof r!=='object'||r.isBottle===false){say('Couldn\'t spot a bottle label in that photo. Fill the details in by hand.');return}
+  if(typeof r.bx==='number'&&typeof r.by==='number'){draft.fx=Math.round(num(r.bx));draft.fy=Math.round(num(r.by));const im=document.querySelector('#pv img');if(im)im.style.objectPosition=draft.fx+'% '+draft.fy+'%';setDirty()}
+  const str=v=>typeof v==='string'?v.trim().slice(0,120):'';
+  const got={name:str(r.name),distillery:str(r.distillery),age:str(r.age),abv:typeof r.abv==='number'&&r.abv>0&&r.abv<100?String(Math.round(r.abv*10)/10):''};
+  const filled=[];
+  Object.entries(got).forEach(([k,v])=>{if(v&&!String(draft[k]||'').trim()){draft[k]=v;const el=$('f-'+k);if(el){el.value=v;el.classList.add('ai')}filled.push({name:'name',distillery:'distillery',age:'age',abv:'strength'}[k])}});
+  if((r.ncf==='Yes'||r.ncf==='No')&&!draft.ncf){draft.ncf=r.ncf;document.querySelectorAll('[data-opt=ncf]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===r.ncf));filled.push('non-chill filtered')}
+  if(filled.length){setDirty();say('Filled in from the label: '+filled.join(', ')+'. Give them a quick check.')}
+  if(draft.name)setTimeout(()=>lookupDistillery(true),0);
+  else say(Object.values(got).some(Boolean)?'The label matches what you already entered.':'Couldn\'t read any details from the label. Fill them in by hand.');
+ }catch(e){
+  const c=e&&e.code;
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'].includes(c)){ai=null;document.body.classList.remove('has-ai');say('Photo added.')}
+  else if(c==='rate_limited')say('Claude is busy right now. Try "Read Label" again in a minute.');
+  else say('Couldn\'t read the label this time. Try "Read Label" again.');
+ }finally{aiBusy=false;const b=$('aiBtn');if(b)b.disabled=false}
+}
+async function addPhoto(file){
+ if(!file||!draft)return;
+ if(!/^image\//.test(file.type)){$('pmsg').textContent='That file isn\'t an image.';return}
+ let blob=null;uploading=true;$('pmsg').textContent='Preparing photo…';const sv=$('save');if(sv)sv.disabled=true;
+ try{
+  const assets=store.mode==='db'?await window.claude.use('assets'):null;
+  if(assets){
+   const c=await shrink(file,1600);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+   $('pmsg').textContent='Uploading…';
+   const a=await assets.upload(blob);draft.photo=String(a.id);draft.photoData='';draft.fx=50;draft.fy=50;
+  }else{
+   const c=await shrink(file,700);draft.photoData=c.toDataURL('image/jpeg',.78);draft.photo='';draft.fx=50;draft.fy=50;
+   blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+  }
+  setDirty();redrawPhoto();
+  if(blob)readLabel(blob);
+ }catch(err){$('pmsg').textContent='Couldn\'t add that photo. Try a JPEG or PNG.'}
+ finally{uploading=false;const sv=$('save');if(sv)sv.disabled=false}
+}
+app.addEventListener('change',ev=>{if(ev.target.id==='sort'){sort=ev.target.value;render()}
+ if(ev.target.id==='sgsort'){sgSort=ev.target.value;render()}
+ if(ev.target.id==='lsort'){libSort=ev.target.value;$('libList').innerHTML=libList()}
+ if(ev.target.classList.contains('mapsel')){remapLib();return}
+ if(ev.target.id==='libIn'){onLibFile(ev.target.files[0]);ev.target.value=''}
+ if(ev.target.id==='photoIn'){addPhoto(ev.target.files[0])}
+ if(ev.target.id==='f-name')lookupDistillery(false);
+ if(ev.target.dataset&&ev.target.dataset.note)scheduleFill();});
+app.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.mic&&dict){const k=b.dataset.mic;
+  if(dictKey===k){b.setAttribute('aria-pressed','false');dict.stop().catch(()=>{}).finally(()=>endSession(k));return}
+  if(dictKey){const old=dictKey;dictStart[k]=String(draft.notes[k]||'');setMic(k);cleanupVoice(old);return}
+  dictStart[k]=String(draft.notes[k]||'');setMic(k);dict.start().catch(err=>{setMic(null);const el=$('pt-'+k);if(el)el.textContent=err&&err.code==='not_granted'?'Microphone access is off, so type your notes instead.':'Couldn\'t start the microphone. Try again.'});return}
+ if(b.dataset.say&&tts){const k=b.dataset.say;
+  if(sayKey===k){tts.stop();setSay(null);return}
+  const id=location.hash.slice(6),e=id==='sample'||location.hash==='#sample'?SAMPLE:store.items.get(id);const txt=e&&e.notes[k];if(!txt)return;
+  setSay(k);tts.speak(String(txt).slice(0,2000)).catch(()=>{}).finally(()=>{if(sayKey===k)setSay(null)});return}
+ if(b.dataset.sgfam!==undefined){sgFam=b.dataset.sgfam;render();return}
+ if(b.dataset.fam!==undefined){fam=b.dataset.fam;render();return}
+ if(b.dataset.opt&&draft){const k=b.dataset.opt,v=b.dataset.v;
+  if(b.dataset.multi){const a=draft[k];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.setAttribute('aria-pressed',i<0)}
+  else{draft[k]=draft[k]===v?'':v;b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',draft[k]===x.dataset.v))}
+  setDirty();return}
+ if(b.dataset.fclear&&draft){['n','t'].forEach(w=>unAi('fam:'+b.dataset.fclear+':'+w));const k=b.dataset.fclear,F=FAM.find(x=>x[0]===k);delete draft.fl[k];const tmp=document.createElement('div');tmp.innerHTML=famScale(k,F[1],F[2],{},true);b.closest('.scale').replaceWith(tmp.firstElementChild);setDirty();return}
+ if(b.dataset.clear&&draft){const k=b.dataset.clear;unAi(k);draft[k]=null;const r=$('r-'+k);r.value=50;r.parentElement.classList.add('unset');b.classList.add('hide');setDirty();return}
+ if(b.id==='aiBtn'&&draft&&ai){const src=photoSrc(draft);if(!src)return;
+  try{const bl=await (await fetch(src)).blob();readLabel(bl)}catch(_){const m=$('pmsg');if(m)m.textContent='Couldn\'t open the photo to read it.'}return}
+ if(b.id==='photoRm'&&draft){draft.photo='';draft.photoData='';setDirty();redrawPhoto();return}
+ if(b.id==='save'&&draft){if(uploading)return;
+  if(!draft.name.trim()){$('saveMsg').textContent='Give the bottle a name before saving.';$('f-name').focus();return}
+  const r=draft.rating;if(r!==''&&(!isFinite(+r)||+r<0||+r>100)){$('saveMsg').textContent='Overall rating is a number from 0 to 100.';$('f-rating').focus();return}
+  const e=clean(draft);delete e._for;e.updated=Date.now();
+  b.disabled=true;$('saveMsg').textContent='Saving…';
+  try{await saveEntry(e);dirty=false;draft=null;location.hash='note-'+e.id;toast('Tasting saved')}
+  catch(err){b.disabled=false;$('saveMsg').textContent='Couldn\'t save just now. Your entry is still here; try again.'}
+  return}
+ if(b.id==='del'){$('confirmBox').innerHTML=`<div class="confirm"><span>Delete this tasting from your journal?</span><button class="btn warn" id="delYes">Delete</button><button class="btn ghost" id="delNo" style="color:var(--ink);border-color:var(--line)">Keep It</button></div>`;return}
+ if(b.id==='delNo'){$('confirmBox').innerHTML='';return}
+ if(b.id==='share'){doShare();return}
+ if(b.id==='gsOpen'){gsPanel();return}
+ if(b.id==='gsGo'){gsImport();return}
+ if(b.id==='libAdd'){commitLib(false);return}
+ if(b.id==='libReplace'){commitLib(true);return}
+ if(b.id==='libCancel'){libPending=null;$('libImport').innerHTML='';return}
+ if(b.id==='libClear'){$('libImport').innerHTML=`<div class="confirm"><span>Remove all ${lib.items.size} bottles from your library? Your tasting notes stay put.</span><button class="btn warn" id="libClearYes">Clear Library</button><button class="btn ghost" id="libCancel" style="color:var(--ink);border-color:var(--line)">Keep Them</button></div>`;return}
+ if(b.id==='libClearYes'){const ids=[...lib.items.keys()];lib.busy='clearing';b.disabled=true;try{await libWrite([],ids);lib.busy='';renderLib();toast('Library cleared')}catch(_){lib.busy='';renderLib();toast('Couldn’t clear the library just now')}return}
+ if(b.dataset.qb){const e=lib.items.get(b.dataset.qb);if(!e)return;const n=Math.max(0,ownedN(e)+ +b.dataset.d);const ne=Object.assign({},e,{qty:String(n)});const row=b.closest('.qty');row.querySelector('b').textContent=n;row.querySelector('[data-d="-1"]').disabled=n<=0;try{await libWrite([ne],[]);updLibStats()}catch(_){toast('Couldn’t update that just now')}return}
+ if(b.dataset.logb){logFromLib(b.dataset.logb);return}
+ if(b.dataset.rmb){const e=lib.items.get(b.dataset.rmb);if(!e)return;try{await libWrite([],[e.id]);renderLib();toast(e.name+' removed',async()=>{await libWrite([e],[]);renderLib();toast('Restored')})}catch(_){toast('Couldn’t remove that just now')}return}
+ if(b.id==='shareCopy'){copyShare();return}
+ if(b.id==='shareClose'){$('confirmBox').innerHTML='';$('share')&&$('share').focus();return}
+ if(b.id==='delYes'){const id=location.hash.slice(6);const e=store.items.get(id);if(!e)return;
+  try{await removeEntry(id);location.hash='journal';toast('Tasting deleted',async()=>{await saveEntry(e);toast('Restored')})}catch(_){toast('Couldn\'t delete just now')}return}
+ if(b.id==='openCart'){openCart(true);return}
+ if(b.dataset&&b.dataset.sugg){const g=SUGG.find(x=>x.id===b.dataset.sugg);if(!g)return;draft=blank();draft._for='new';draft.name=g.name;draft.distillery=g.dist;draft.abv=g.abv;dirty=true;location.hash='new';return}
+ if(b.dataset.add){const p=PRODUCTS.find(x=>x.id===b.dataset.add);const size=p.sizes?$('size-'+p.id).value:'';
+  const qe=$('qty-'+p.id);const n=qe?Math.max(1,Math.min(99,parseInt(qe.value,10)||1)):1;if(qe)qe.value=1;const it=cart.find(i=>i.id===p.id&&i.size===size);it?it.qty+=n:cart.push({id:p.id,size,qty:n});saveCart();toast((n>1?n+' × ':'')+p.name+' added to cart');return}
+});
+$('toastBtn').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('show');f&&f()});
+$('cartList').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.q){const i=cart[+b.dataset.q];i.qty+=+b.dataset.d;if(i.qty<1)cart.splice(+b.dataset.q,1);saveCart()}
+ if(b.dataset.rm){cart.splice(+b.dataset.rm,1);saveCart()}});
+$('cartClose').addEventListener('click',()=>openCart(false));
+$('scrim').addEventListener('click',()=>openCart(false));
+$('nav-shop').addEventListener('click',ev=>{if(location.hash==='#shop'){ev.preventDefault();openCart(true)}});
+$('checkout').addEventListener('click',()=>$('checkoutNote').classList.remove('hide'));
+addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target&&ev.target.id==='gsUrl'){ev.preventDefault();gsImport();return}if(ev.key==='Escape'&&$('cartwrap').classList.contains('open'))openCart(false);if(ev.key==='Escape'&&document.body.classList.contains('navopen'))setNavOpen(false,true)});
+function setNavOpen(o,refocus){document.body.classList.toggle('navopen',o);$('burger').setAttribute('aria-expanded',o);$('burger').setAttribute('aria-label',o?'Close menu':'Open menu');if(o)$('navclose').focus();else if(refocus)$('burger').focus()}
+$('burger').addEventListener('click',()=>setNavOpen(!document.body.classList.contains('navopen')));
+$('navclose').addEventListener('click',()=>setNavOpen(false,true));
+$('navscrim').addEventListener('click',()=>setNavOpen(false,true));
+$('mainnav').addEventListener('click',ev=>{if(ev.target.closest('a'))setNavOpen(false)});
+addEventListener('hashchange',()=>setNavOpen(false));
+addEventListener('resize',()=>{if(innerWidth>1024&&document.body.classList.contains('navopen'))setNavOpen(false)});
+addEventListener('beforeunload',ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}});
+
+function start(d){
+ if(d&&d.draft&&d.hash===location.hash&&/^#(new|edit-)/.test(d.hash)){draft=d.draft;dirty=true}
+ drawCart();render();initDb();initVoice();
+}
+const hot=window.claude?.hot;
+/* swipe-to-delete on journal rows */
+(()=>{const W=88;let st=null,openLi=null,justSwiped=false;
+ const close=li=>{if(!li)return;li.classList.remove('open');const a=li.querySelector('.mrow');if(a)a.style.transform='';li.querySelector('.swdel').tabIndex=-1;if(openLi===li)openLi=null};
+ const open=li=>{if(openLi&&openLi!==li)close(openLi);li.classList.add('open');li.querySelector('.mrow').style.transform='';li.querySelector('.swdel').tabIndex=0;openLi=li};
+ document.addEventListener('pointerdown',ev=>{const a=ev.target.closest&&ev.target.closest('li.sw .mrow');if(openLi&&!ev.target.closest('li.sw.open')){close(openLi)}
+  if(!a||ev.button>0)return;st={li:a.parentNode,a,x:ev.clientX,y:ev.clientY,base:a.parentNode.classList.contains('open')?-W:0,dx:0,on:false,id:ev.pointerId}},{passive:true});
+ document.addEventListener('pointermove',ev=>{if(!st||ev.pointerId!==st.id)return;const dx=ev.clientX-st.x,dy=ev.clientY-st.y;
+  if(!st.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.2){if(Math.abs(dy)>10)st=null;return}st.on=true;st.li.classList.add('dragging');try{st.a.setPointerCapture(ev.pointerId)}catch(_){}}
+  st.dx=dx;const t=Math.max(-W-24,Math.min(0,st.base+dx));st.a.style.transform='translateX('+t+'px)'},{passive:true});
+ const end=ev=>{if(!st||ev.pointerId!==st.id)return;const s=st;st=null;if(!s.on)return;s.li.classList.remove('dragging');justSwiped=true;setTimeout(()=>justSwiped=false,350);
+  (s.base+s.dx)<-W/2?open(s.li):close(s.li)};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('click',async ev=>{if(justSwiped&&ev.target.closest&&ev.target.closest('li.sw .mrow')){ev.preventDefault();ev.stopPropagation();return}
+  if(ev.target.closest&&ev.target.closest('li.sw.open .mrow')){ev.preventDefault();ev.stopPropagation();close(openLi);return}
+  const hb=ev.target.closest&&ev.target.closest('[data-sghide]');if(hb){ev.preventDefault();const id=hb.dataset.sghide;const sg=SUGG.find(x=>x.id===id);const li=hb.closest('li');li.style.transition='opacity .18s';li.style.opacity='0';openLi=null;
+   setTimeout(()=>{sgHide.add(id);saveHide();render();toast('We won\'t suggest '+(sg?sg.name:'that bottle'),()=>{sgHide.delete(id);saveHide();render()})},180);return}
+  const b=ev.target.closest&&ev.target.closest('[data-swdel]');if(!b)return;ev.preventDefault();const id=b.dataset.swdel;const e=store.items.get(id);if(!e)return;
+  const li=b.closest('li');li.style.transition='opacity .18s';li.style.opacity='0';openLi=null;
+  try{await removeEntry(id);render();toast('Tasting deleted',async()=>{await saveEntry(e);render();toast('Restored')})}catch(_){li.style.opacity='';toast('Couldn\'t delete just now')}},true);
+})();
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
